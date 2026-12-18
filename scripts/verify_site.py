@@ -13,6 +13,8 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+from PIL import Image
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_DIR / "data"
 
@@ -33,6 +35,13 @@ UNSAFE_JS_PATTERNS = [
     r"\bnew\s+Function\b",
     r"\binsertAdjacentHTML\b",
 ]
+
+EXPECTED_CATEGORIES = {
+    "politica": 24,
+    "militar": 11,
+    "sociedad": 9,
+    "extranjeros": 24,
+}
 
 
 def verify_beneficiaries() -> dict[int, dict[str, object]]:
@@ -68,7 +77,8 @@ def verify_documented_cases(by_num: dict[int, dict[str, object]]) -> None:
     path = DATA_DIR / "documented_cases.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
     cases = payload["cases"]
-    assert len(cases) == 27, f"Expected 27 cases, got {len(cases)}"
+    expected_total = sum(EXPECTED_CATEGORIES.values())
+    assert len(cases) == expected_total, f"Expected {expected_total} cases, got {len(cases)}"
 
     seen_nums = set()
     cat_counts = Counter()
@@ -87,6 +97,7 @@ def verify_documented_cases(by_num: dict[int, dict[str, object]]) -> None:
         assert int(case["page"]) == int(official["page"]), (
             f"Page mismatch for #{num}: {case['page']} != {official['page']}"
         )
+        assert case["category"] in EXPECTED_CATEGORIES, f"Unknown category {case['category']} for #{num}"
         assert case["officialCharges"], f"Empty officialCharges for #{num}"
         assert case["prosecutionSummary"].strip(), f"Empty prosecutionSummary for #{num}"
         assert case["defenseAndNgoContext"].strip(), f"Empty defenseAndNgoContext for #{num}"
@@ -94,7 +105,10 @@ def verify_documented_cases(by_num: dict[int, dict[str, object]]) -> None:
         assert case["sources"], f"Empty sources for #{num}"
         cat_counts[case["category"]] += 1
 
-    print(f"[PASS] documented_cases.json: 27 dossiers verbatim-matched, categories={dict(cat_counts)}")
+    for cat, expected in EXPECTED_CATEGORIES.items():
+        assert cat_counts[cat] == expected, f"Category {cat}: expected {expected}, got {cat_counts[cat]}"
+
+    print(f"[PASS] documented_cases.json: {expected_total} dossiers verbatim-matched, categories={dict(cat_counts)}")
 
 
 def verify_decree() -> None:
@@ -110,7 +124,29 @@ def verify_decree() -> None:
     print("[PASS] decree.json: 7 considerandos, 5 articles, signature present")
 
 
-def verify_neutrality_and_security() -> None:
+def verify_assets_and_quality() -> None:
+    og_path = PROJECT_DIR / "og-card.png"
+    assert og_path.exists(), "og-card.png missing"
+    with Image.open(og_path) as img:
+        assert img.size == (1200, 630), f"og-card.png size {img.size} != (1200, 630)"
+
+    fav_path = PROJECT_DIR / "favicon.svg"
+    assert fav_path.exists(), "favicon.svg missing"
+    assert "<svg" in fav_path.read_text(encoding="utf-8"), "favicon.svg invalid"
+
+    html = (PROJECT_DIR / "index.html").read_text(encoding="utf-8")
+    for token in ('property="og:image"', 'name="twitter:card"', 'name="theme-color"', 'rel="canonical"', 'href="favicon.svg"'):
+        assert token in html, f"index.html missing {token}"
+
+    css = (PROJECT_DIR / "styles.css").read_text(encoding="utf-8")
+    for token in ("scroll-margin-top", "overscroll-behavior: contain", "@media print", "touch-action: manipulation"):
+        assert token in css, f"styles.css missing {token}"
+    assert "transition: all" not in css, "styles.css contains disallowed 'transition: all'"
+
+    print("[PASS] assets & web quality checks: og-card.png 1200x630, favicon.svg, meta tags, CSS audit rules OK")
+
+
+def verify_neutrality_security_and_paths() -> None:
     targets = [
         PROJECT_DIR / "index.html",
         PROJECT_DIR / "styles.css",
@@ -130,7 +166,17 @@ def verify_neutrality_and_security() -> None:
         match = re.search(pat, app_js)
         assert not match, f"Unsafe DOM/JS pattern {match.group(0)!r} found in app.js"
 
-    print("[PASS] neutrality & XSS scan: zero disallowed phrases, zero unsafe DOM sinks")
+    local_markers = ("jj" + "mil\\", "C:\\" + "Users\\")
+    for path in PROJECT_DIR.rglob("*"):
+        if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts:
+            continue
+        if path.suffix.lower() in {".png", ".pdf", ".pyc"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        for marker in local_markers:
+            assert marker not in text, f"Local user path leaked in {path}"
+
+    print("[PASS] neutrality, XSS & local-path scan: clean")
 
 
 def verify_http_serving() -> None:
@@ -145,22 +191,26 @@ def verify_http_serving() -> None:
         thread.start()
         try:
             assets = [
-                ("index.html", "text/html"),
-                ("styles.css", "text/css"),
-                ("app.js", "javascript"),
+                ("index.html", "text"),
+                ("styles.css", "text"),
+                ("app.js", "text"),
+                ("favicon.svg", "text"),
+                ("og-card.png", "binary"),
                 ("data/beneficiaries.json", "json"),
                 ("data/documented_cases.json", "json"),
                 ("data/decree.json", "json"),
             ]
-            for rel, expected_kind in assets:
+            for rel, kind in assets:
                 url = f"http://127.0.0.1:{port}/{rel}"
                 with urllib.request.urlopen(url, timeout=10) as resp:
                     assert resp.status == 200, f"{rel} returned HTTP {resp.status}"
-                    body = resp.read().decode("utf-8")
-                    assert body.strip(), f"{rel} returned empty body"
-                    if expected_kind == "json":
-                        json.loads(body)
-            print(f"[PASS] local HTTP check: all {len(assets)} assets returned 200 OK & valid UTF-8/JSON")
+                    raw = resp.read()
+                    assert len(raw) > 0, f"{rel} returned empty body"
+                    if kind == "json":
+                        json.loads(raw.decode("utf-8"))
+                    elif kind == "text":
+                        raw.decode("utf-8")
+            print(f"[PASS] local HTTP check: all {len(assets)} assets returned 200 OK")
         finally:
             httpd.shutdown()
 
@@ -169,7 +219,8 @@ def main() -> None:
     by_num = verify_beneficiaries()
     verify_documented_cases(by_num)
     verify_decree()
-    verify_neutrality_and_security()
+    verify_assets_and_quality()
+    verify_neutrality_security_and_paths()
     verify_http_serving()
     print("[ALL PASS] Site verification complete.")
 

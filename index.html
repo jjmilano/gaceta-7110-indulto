@@ -3,8 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F1E8">
   <title>Gaceta Oficial N.° 7.110 — Archivo Documental del Decreto N.° 5.476</title>
-  <meta name="description" content="Consulta pública e íntegra de las 1.007 personas incluidas en el Decreto N.° 5.476 (Gaceta Oficial Extraordinaria N.° 7.110, Venezuela), expedientes públicos documentados y texto literal del decreto.">
+  <meta name="description" content="Consulta pública e íntegra de las 1.007 personas incluidas en el Decreto N.° 5.476 (Gaceta Oficial Extraordinaria N.° 7.110, Venezuela), 68 expedientes públicos documentados y texto literal del decreto.">
+  <link rel="canonical" href="https://jjmilano.github.io/gaceta-7110-indulto/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:site_name" content="Archivo Documental Gaceta Oficial N.° 7.110">
+  <meta property="og:url" content="https://jjmilano.github.io/gaceta-7110-indulto/">
+  <meta property="og:title" content="Decreto N.° 5.476: Registro público de los 1.007 indultados">
+  <meta property="og:description" content="Nómina íntegra de la Gaceta Oficial N.° 7.110 Extraordinaria, 68 expedientes públicos documentados con cargos reportados y fuentes, y texto literal del decreto.">
+  <meta property="og:image" content="https://jjmilano.github.io/gaceta-7110-indulto/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Archivo documental público: Registro de los 1.007 indultados bajo el Decreto N.° 5.476 (Gaceta Oficial N.° 7.110 Extraordinaria).">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Decreto N.° 5.476: Registro público de los 1.007 indultados">
+  <meta name="twitter:description" content="Nómina íntegra oficial, 68 expedientes públicos documentados con cargos reportados y fuentes, y texto literal del decreto.">
+  <meta name="twitter:image" content="https://jjmilano.github.io/gaceta-7110-indulto/og-card.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
@@ -16,9 +36,9 @@
   <div class="archival-strip">
     <div class="container archival-strip__inner">
       <div class="archival-strip__meta">
-        <span>Gaceta Oficial N.° 7.110 Extraordinaria</span>
+        <span translate="no">Gaceta Oficial N.° 7.110 Extraordinaria</span>
         <span class="sep" aria-hidden="true">·</span>
-        <span>Decreto N.° 5.476</span>
+        <span translate="no">Decreto N.° 5.476</span>
         <span class="sep" aria-hidden="true">·</span>
         <span>Caracas, 14 dic. 2026 (publicada 18 dic. 2026)</span>
       </div>
@@ -29,12 +49,12 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand-mark" href="#inicio">
-        <span class="brand-mark__folio">G.O. 7.110</span>
+        <span class="brand-mark__folio" translate="no">G.O. 7.110</span>
         <span class="brand-mark__label">Registro de Indulto</span>
       </a>
-      <nav class="site-nav" aria-label="Navegación principal">
+      <nav class="site-nav" aria-label="Navegación principal" id="site-nav">
         <a href="#panorama">Panorama</a>
-        <a href="#expedientes">Expedientes <span class="nav-count" id="nav-dossier-count">27</span></a>
+        <a href="#expedientes">Expedientes <span class="nav-count" id="nav-dossier-count">68</span></a>
         <a href="#registro">Los 1.007 nombres</a>
         <a href="#decreto">Texto del Decreto</a>
         <a href="#fuentes">Fuentes</a>
@@ -51,13 +71,32 @@
           <p class="opening__lead">
             Este archivo reúne la nómina íntegra publicada en la
             <strong>Gaceta Oficial Extraordinaria N.° 7.110</strong> (fechada el 14 de diciembre de 2026 y divulgada el 18 de diciembre de 2026),
-            junto con <strong>27 expedientes públicos documentados</strong> que contrastan los cargos reportados por el Ministerio Público y tribunales con los registros de organizaciones de derechos humanos y prensa.
+            junto con <strong id="lead-dossier-count">68 expedientes públicos documentados</strong> que contrastan los cargos reportados por el Ministerio Público y tribunales con los registros de organizaciones de derechos humanos y prensa.
           </p>
+
+          <form class="hero-search" id="hero-search-form" role="search" aria-label="Búsqueda rápida en la nómina de 1.007 personas">
+            <label class="sr-only" for="hero-search">Buscar un nombre, cédula o pasaporte en los 1.007 registros</label>
+            <div class="hero-search__field">
+              <input
+                type="search"
+                id="hero-search"
+                name="hero-q"
+                class="hero-search__input"
+                placeholder="Buscar un nombre o cédula en los 1.007…"
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <kbd class="hero-search__kbd" aria-hidden="true">/</kbd>
+            </div>
+            <button type="submit" class="btn btn--primary hero-search__btn">Buscar</button>
+            <span class="hero-search__hint" id="hero-search-hint" aria-live="polite"></span>
+          </form>
+
           <p class="opening__caveat">
             <strong>Alcance oficial:</strong> la Gaceta Oficial publica únicamente número correlativo, nombre completo y documento de identidad o pasaporte de cada beneficiario; <em>no</em> incluye cargos penales individuales ni el estado procesal de cada causa.
           </p>
           <div class="opening__actions">
-            <a class="btn btn--primary" href="#registro">Buscar en los 1.007 nombres</a>
+            <a class="btn btn--ghost" href="#expedientes">Explorar los 68 expedientes</a>
             <a class="btn btn--ghost" href="#decreto">Leer el Decreto completo</a>
           </div>
         </div>
@@ -84,9 +123,9 @@
               <dt>
                 <span class="spec-list__label">Expedientes públicos documentados</span>
                 <span class="spec-list__sub">Cargos reportados y contexto de defensa / ONG</span>
-                <span class="spec-list__source">Fuente: Ministerio Público, ONG y prensa verificada</span>
+                <span class="spec-list__source">Fuente: MP, tribunales, ONG, CIDH/OEA y prensa</span>
               </dt>
-              <dd class="spec-list__value spec-list__value--civic" id="stat-dossiers">27</dd>
+              <dd class="spec-list__value spec-list__value--civic" id="stat-dossiers">68</dd>
             </div>
 
             <div class="spec-list__row">
@@ -141,32 +180,39 @@
               <p>«Que desde el Ejecutivo Nacional se ha impulsado un conjunto de medidas dirigidas a la transformación profunda del Sistema de Justicia, reconociendo las debilidades y fallas que aún lo aquejan, incluyendo la criminalización de los sectores más pobres de la población»</p>
               <footer>— 4.° Considerando del Decreto N.° 5.476 (14 de diciembre de 2026)</footer>
             </blockquote>
+
+            <div class="doc-distribution" aria-label="Distribución por tipo de documento en la Gaceta Oficial N.° 7.110">
+              <p class="data-caption">Distribución documental de los 1.007 registros</p>
+              <div class="doc-bar" role="img" aria-label="91,9% cédulas venezolanas, 7,2% pasaportes, 0,6% cédulas colombianas y 0,3% cédulas de extranjero">
+                <span class="doc-bar__seg doc-bar__seg--v" style="width: 91.86%"></span>
+                <span class="doc-bar__seg doc-bar__seg--p" style="width: 7.25%"></span>
+                <span class="doc-bar__seg doc-bar__seg--cc" style="width: 0.6%"></span>
+                <span class="doc-bar__seg doc-bar__seg--e" style="width: 0.3%"></span>
+              </div>
+              <ul class="doc-legend">
+                <li><span class="swatch swatch--v" aria-hidden="true"></span>925 Cédula V- (91,9%)</li>
+                <li><span class="swatch swatch--p" aria-hidden="true"></span>73 Pasaporte (7,2%)</li>
+                <li><span class="swatch swatch--cc" aria-hidden="true"></span>6 C.C. (0,6%)</li>
+                <li><span class="swatch swatch--e" aria-hidden="true"></span>3 E- (0,3%)</li>
+              </ul>
+            </div>
           </article>
 
           <article class="panorama-col panorama-col--divided">
-            <h3 class="panorama-col__title">Patrones de acusación y monitoreo independiente</h3>
-            <p class="panorama-col__attr">Atribución: Ministerio Público / tribunales frente a Foro Penal, PROVEA y FundaRedes</p>
+            <h3 class="panorama-col__title">Cargos más frecuentes en los 68 expedientes</h3>
+            <p class="panorama-col__attr">Atribución: MP / Ministerio de Interior / tribunales frente a ONG y CIDH · Haga clic para filtrar</p>
             <p>
-              Según causas públicas difundidas por el Ministerio Público y tribunales venezolanos entre 2016 y 2026, los procesos documentados en este archivo suelen agruparse en un repertorio reiterado de figuras penales:
+              Frecuencia de las figuras penales y señalamientos públicos reportados en los 68 casos documentados en este archivo. Un mismo expediente puede acumular varios cargos.
             </p>
-            <div class="charge-summary">
-              <span class="charge-chip charge-chip--static">Traición a la patria</span>
-              <span class="charge-chip charge-chip--static">Conspiración</span>
-              <span class="charge-chip charge-chip--static">Terrorismo</span>
-              <span class="charge-chip charge-chip--static">Asociación para delinquir</span>
-              <span class="charge-chip charge-chip--static">Instigación a la rebelión</span>
-              <span class="charge-chip charge-chip--static">Legitimación de capitales</span>
-              <span class="charge-chip charge-chip--static">Usurpación de funciones</span>
+            <div class="charge-chart" id="charge-bars" aria-label="Frecuencia de delitos reportados en expedientes documentados">
+              <div class="loading-row">Calculando distribución de cargos…</div>
             </div>
             <ul class="editorial-list">
               <li>
-                <strong>Evaluación de ONG de derechos humanos:</strong> organizaciones como <em>Foro Penal</em>, <em>PROVEA</em>, <em>Justicia, Encuentro y Perdón</em> y <em>FundaRedes</em> han documentado reiteradamente estos procesos como detenciones o causas de motivación política, señalando restricciones al debido proceso, acceso limitado a defensa privada y uso de jurisdicción militar o especial contra civiles.
+                <strong>Evaluación de ONG y organismos internacionales:</strong> <em>Foro Penal</em>, <em>PROVEA</em>, <em>Justicia, Encuentro y Perdón</em>, <em>FundaRedes</em>, <em>Amnistía Internacional</em>, la <em>CIDH</em> y la <em>OEA</em> han documentado restricciones al debido proceso, incomunicación y falta de acceso consular en múltiples causas.
               </li>
               <li>
-                <strong>Diferencia entre indulto y excarcelación física:</strong> la lista de 1.007 beneficiarios incluye personas privadas de libertad, ciudadanos bajo medidas cautelares, asilados en sedes diplomáticas y personas en el exilio. Al 18 de diciembre de 2026, <em>Foro Penal</em> reportaba 238 excarcelaciones físicas verificadas manualmente caso por caso.
-              </li>
-              <li>
-                <strong>Incertidumbre previa a la publicación:</strong> antes de difundirse la Gaceta N.° 7.110 el 18 de diciembre, defensores y personas liberadas advirtieron la falta de claridad oficial sobre el alcance exacto de sus expedientes.
+                <strong>Diferencia entre indulto y excarcelación física:</strong> la nómina de 1.007 nombres incluye personas detenidas, bajo medidas cautelares, asiladas, en el exilio y extranjeros ya liberados antes de diciembre de 2026. Al 18 dic. 2026, <em>Foro Penal</em> verificaba 238 excarcelaciones físicas caso por caso.
               </li>
             </ul>
           </article>
@@ -181,33 +227,39 @@
             <p class="eyebrow">02 · Documentación de causas públicas</p>
             <h2>Expedientes públicos documentados</h2>
             <p class="section-desc">
-              Selección de 27 casos con acusaciones públicas verificables en registros del Ministerio Público, tribunales, organizaciones de derechos humanos y prensa. Haga clic en cualquier fila para abrir el expediente completo.
+              Recopilación de 68 casos —dirigentes políticos, militares, defensores de DD. HH., sindicalistas y ciudadanos extranjeros— con señalamientos públicos verificables. Haga clic en cualquier fila para abrir el expediente completo.
             </p>
           </div>
           <div class="dossier-toolbar">
             <label class="field-label" for="charge-filter">Filtrar por delito reportado</label>
             <select id="charge-filter" class="select-input">
               <option value="all">Todos los cargos reportados</option>
-              <option value="Traición a la patria">Traición a la patria</option>
               <option value="Conspiración">Conspiración</option>
               <option value="Terrorismo">Terrorismo</option>
+              <option value="Traición a la patria">Traición a la patria</option>
               <option value="Asociación para delinquir">Asociación para delinquir</option>
+              <option value="Espionaje">Espionaje / inteligencia</option>
               <option value="Legitimación de capitales">Legitimación de capitales</option>
               <option value="Rebelión">Rebelión / Instigación a la rebelión</option>
               <option value="Usurpación de funciones">Usurpación de funciones</option>
               <option value="armas">Tráfico / posesión de armas</option>
+              <option value="sin_cargos">Sin cargos formales claros</option>
             </select>
           </div>
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Categorías de expedientes" id="category-tabs">
-          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-category="all">Todos (27)</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="politica">Dirigentes y equipo político (17)</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="militar">Militares y seguridad (6)</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="sociedad">Periodistas, DD. HH. y exfuncionarios (4)</button>
+          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-category="all">Todos (68)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="politica">Dirigentes y equipo político (24)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="militar">Militares y seguridad (11)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="sociedad">Periodistas, DD. HH. y sindicatos (9)</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="extranjeros">Extranjeros y doble nacionalidad (24)</button>
         </div>
 
-        <div class="dossier-status" id="dossier-status" aria-live="polite"></div>
+        <div class="dossier-status-bar">
+          <div class="dossier-status" id="dossier-status" aria-live="polite"></div>
+          <button type="button" class="text-btn" id="reset-dossier-filters" hidden>Restablecer filtros</button>
+        </div>
 
         <div class="dossier-index" id="dossier-list">
           <div class="loading-row">Cargando expedientes documentados…</div>
@@ -232,9 +284,11 @@
               <input
                 type="search"
                 id="registry-search"
+                name="q"
                 class="search-input"
                 placeholder="Buscar por nombre, cédula (ej. 7.211.997), pasaporte o N.°…"
                 autocomplete="off"
+                spellcheck="false"
               >
               <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda" hidden>×</button>
             </div>
@@ -244,11 +298,11 @@
 
           <div class="filter-row">
             <div class="pill-group" role="group" aria-label="Filtrar por tipo de registro" id="registry-type-filters">
-              <button type="button" class="filter-pill is-active" data-filter="all">Todos (1.007)</button>
-              <button type="button" class="filter-pill" data-filter="documented">Con expediente (27)</button>
-              <button type="button" class="filter-pill" data-filter="V">Cédula V- (925)</button>
-              <button type="button" class="filter-pill" data-filter="PASAPORTE">Pasaporte (73)</button>
-              <button type="button" class="filter-pill" data-filter="OTHER_DOC">C.C. / E- (9)</button>
+              <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Todos (1.007)</button>
+              <button type="button" class="filter-pill" data-filter="documented" aria-pressed="false" id="pill-documented">Con expediente (68)</button>
+              <button type="button" class="filter-pill" data-filter="V" aria-pressed="false">Cédula V- (925)</button>
+              <button type="button" class="filter-pill" data-filter="PASAPORTE" aria-pressed="false">Pasaporte (73)</button>
+              <button type="button" class="filter-pill" data-filter="OTHER_DOC" aria-pressed="false">C.C. / E- (9)</button>
             </div>
 
             <div class="page-select-wrap">
@@ -344,7 +398,7 @@
           <div class="colophon-block">
             <h3>Criterio editorial y limitaciones</h3>
             <p>
-              Este archivo mantiene un tono documental y neutral, atribuyendo cada dato a la fuente que lo emitió. La Gaceta Oficial <strong>no detalla delitos individuales</strong> para los 1.007 nombres; por esa razón, únicamente se incluyen expedientes para las 27 personas con acusaciones públicas verificables al <strong>18 de diciembre de 2026</strong>. La ausencia de un expediente en la sección 02 no implica inexistencia de causa judicial ni evaluación sobre el fondo de los hechos.
+              Este archivo mantiene un tono documental y neutral, atribuyendo cada dato a la fuente que lo emitió. La Gaceta Oficial <strong>no detalla delitos individuales</strong> para los 1.007 nombres; por esa razón, únicamente se incluyen expedientes para las <strong>68 personas</strong> con acusaciones públicas verificables al <strong>18 de diciembre de 2026</strong>. La ausencia de un expediente en la sección 02 no implica inexistencia de causa judicial ni evaluación sobre el fondo de los hechos.
             </p>
           </div>
 
@@ -356,10 +410,10 @@
                 <a href="https://unionradio.net/wp-content/uploads/2026/12/GACETA-7110-1_261218_133637.pdf" target="_blank" rel="noopener noreferrer">Copia digital PDF (respaldo Unión Radio)</a>.
               </li>
               <li>
-                <strong>Organizaciones de derechos humanos:</strong> Foro Penal (reportes de excarcelaciones verificadas al 18 dic. 2026), PROVEA, Justicia, Encuentro y Perdón, FundaRedes y comunicados de la OEA.
+                <strong>Organizaciones de derechos humanos y organismos internacionales:</strong> Foro Penal (reportes de excarcelaciones verificadas al 18 dic. 2026), PROVEA, Justicia, Encuentro y Perdón, FundaRedes, Amnistía Internacional, CIDH, OEA, OIT, OMCT, Consejo Danés para los Refugiados (DRC) y Fundación James Foley.
               </li>
               <li>
-                <strong>Cobertura periodística y registros públicos:</strong> Efecto Cocuyo, La Patilla, Unión Radio, Runrun.es, El Pitazo, Crónica Uno, Correo del Caroní, Primera Edición COL, CNN en Español, El País, Infobae, ABC, Los Angeles Times, Democracy Now, Voz de América, Clarín, Perfil, Página 12, Univisión, NTN24, Diario Las Américas, América Económica, Tiempo Argentino y Monitoreamos.
+                <strong>Cobertura periodística y registros públicos:</strong> Efecto Cocuyo, La Patilla, Unión Radio, Runrun.es, El Pitazo, Crónica Uno, Correo del Caroní, El Nacional, El Estímulo, El Diario, VPItv, Primera Edición COL, El Tiempo VE, Tenemos Noticias, CNN en Español, Associated Press, El País, Infobae, ABC, La Voz de Galicia, Los Angeles Times, Democracy Now, Voz de América, Clarín, La Nación, Perfil, Página 12, Univisión, NTN24, Diario Las Américas, Il Globo, WLRN, TV Perú, Caribbean News Global, El Economista y Monitoreamos.
               </li>
             </ul>
           </div>
@@ -379,16 +433,24 @@
   <aside class="dossier-drawer" id="dossier-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" tabindex="-1">
     <div class="drawer-header">
       <div class="drawer-header__meta">
-        <span class="mono-badge" id="drawer-badge">N.° —</span>
+        <span class="mono-badge" id="drawer-badge" translate="no">N.° —</span>
         <span class="drawer-page" id="drawer-page">Pág. —</span>
       </div>
       <div class="drawer-header__actions">
+        <button type="button" class="text-btn" id="drawer-copy-citation">Copiar cita</button>
         <button type="button" class="text-btn" id="drawer-copy-link">Copiar enlace</button>
         <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar expediente">×</button>
       </div>
     </div>
     <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-footer" id="drawer-footer">
+      <button type="button" class="btn btn--secondary" id="drawer-prev">← Anterior</button>
+      <span class="drawer-footer__pos" id="drawer-position"></span>
+      <button type="button" class="btn btn--secondary" id="drawer-next">Siguiente →</button>
+    </div>
   </aside>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Volver arriba" hidden>↑ Arriba</button>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

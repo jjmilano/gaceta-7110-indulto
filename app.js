@@ -1,6 +1,20 @@
 "use strict";
 
 const PAGE_SIZE = 50;
+const CANONICAL_URL = "https://jjmilano.github.io/gaceta-7110-indulto/";
+
+const CHARGE_BUCKETS = [
+  { key: "Conspiración", label: "Conspiración", match: (c) => normalizeText(c).includes("conspiracion") },
+  { key: "Terrorismo", label: "Terrorismo", match: (c) => normalizeText(c).includes("terrorismo") },
+  { key: "Traición a la patria", label: "Traición a la patria", match: (c) => normalizeText(c).includes("traicion a la patria") },
+  { key: "Asociación para delinquir", label: "Asociación para delinquir", match: (c) => normalizeText(c).includes("asociacion para delinquir") || normalizeText(c).includes("concierto para delinquir") },
+  { key: "Espionaje", label: "Espionaje / inteligencia", match: (c) => normalizeText(c).includes("espionaje") },
+  { key: "Legitimación de capitales", label: "Legitimación de capitales", match: (c) => normalizeText(c).includes("legitimacion de capitales") },
+  { key: "sin_cargos", label: "Sin cargos formales claros", match: (c) => normalizeText(c).includes("sin cargos formales") },
+  { key: "Rebelión", label: "Rebelión / instigación", match: (c) => normalizeText(c).includes("rebelion") },
+  { key: "armas", label: "Tráfico / posesión de armas", match: (c) => normalizeText(c).includes("armas") || normalizeText(c).includes("explosiv") },
+  { key: "Usurpación de funciones", label: "Usurpación de funciones", match: (c) => normalizeText(c).includes("usurpacion de funciones") },
+];
 
 const state = {
   beneficiaries: [],
@@ -13,6 +27,7 @@ const state = {
   // Dossier index filters
   dossierCategory: "all",
   dossierCharge: "all",
+  filteredDossiers: [],
 
   // Registry filters
   searchQuery: "",
@@ -22,6 +37,7 @@ const state = {
   showAll: false,
   expandedRowNumber: null,
   filteredEntries: [],
+  searchTimer: null,
 
   // Drawer
   activeDrawerNumber: null,
@@ -38,7 +54,7 @@ function normalizeText(value) {
 }
 
 function formatNumberEs(num) {
-  return Number(num).toLocaleString("es-VE");
+  return new Intl.NumberFormat("es-VE").format(Number(num));
 }
 
 function el(tag, attrs, text) {
@@ -69,7 +85,6 @@ function appendHighlightedText(parent, rawText, query) {
     return;
   }
 
-  // Build normalized string with 1-to-1 character map to highlight matches safely without innerHTML
   const normalizedChars = [];
   const indexMap = [];
   for (let i = 0; i < text.length; i += 1) {
@@ -157,54 +172,130 @@ async function copyToClipboard(text, successMsg) {
     }
     showToast(successMsg);
   } catch {
-    showToast("No se pudo copiar el enlace automáticamente.");
+    showToast("No se pudo copiar automáticamente.");
   }
+}
+
+function matchesQuery(entry, normalizedQuery, compactQuery, numericTarget) {
+  if (!normalizedQuery) return true;
+  return (
+    entry._normName.includes(normalizedQuery) ||
+    entry._normDoc.includes(normalizedQuery) ||
+    (compactQuery.length >= 2 && entry._compactDoc.includes(compactQuery)) ||
+    entry._numStr === numericTarget
+  );
 }
 
 function matchesChargeFilter(dossier, chargeFilter) {
   if (chargeFilter === "all") return true;
+  const bucket = CHARGE_BUCKETS.find((b) => b.key === chargeFilter);
+  if (bucket) {
+    return dossier.officialCharges.some((charge) => bucket.match(charge));
+  }
   const target = normalizeText(chargeFilter);
-  if (chargeFilter === "Rebelión") {
-    return dossier.officialCharges.some((charge) =>
-      normalizeText(charge).includes("rebelion")
-    );
+  return dossier.officialCharges.some((charge) => normalizeText(charge).includes(target));
+}
+
+function renderChargeChart() {
+  const container = document.getElementById("charge-bars");
+  if (!container || !state.dossiers.length) return;
+
+  const counts = CHARGE_BUCKETS.map((bucket) => ({
+    key: bucket.key,
+    label: bucket.label,
+    count: state.dossiers.filter((d) =>
+      d.officialCharges.some((charge) => bucket.match(charge))
+    ).length,
+  })).sort((a, b) => b.count - a.count);
+
+  const maxCount = Math.max(1, ...counts.map((c) => c.count));
+  container.textContent = "";
+
+  for (const item of counts) {
+    if (item.count === 0) continue;
+    const btn = el("button", {
+      type: "button",
+      className: "charge-bar-row",
+      "aria-label": `Filtrar expedientes por ${item.label} (${item.count} casos)`,
+    });
+    btn.appendChild(el("span", { className: "charge-bar-row__label" }, item.label));
+
+    const track = el("span", { className: "charge-bar-row__track", "aria-hidden": "true" });
+    const fill = el("span", { className: "charge-bar-row__fill" });
+    fill.style.width = `${Math.max(4, Math.round((item.count / maxCount) * 100))}%`;
+    track.appendChild(fill);
+    btn.appendChild(track);
+
+    btn.appendChild(el("span", { className: "charge-bar-row__count" }, String(item.count)));
+
+    btn.addEventListener("click", () => {
+      state.dossierCategory = "all";
+      state.dossierCharge = item.key;
+      const chargeSelect = document.getElementById("charge-filter");
+      if (chargeSelect) chargeSelect.value = item.key;
+      updateCategoryTabUI("all");
+      renderDossierList();
+      const target = document.getElementById("expedientes");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    container.appendChild(btn);
   }
-  if (chargeFilter === "armas") {
-    return dossier.officialCharges.some((charge) =>
-      normalizeText(charge).includes("armas")
-    );
-  }
-  return dossier.officialCharges.some((charge) =>
-    normalizeText(charge).includes(target)
-  );
+}
+
+function updateCategoryTabUI(activeCategory) {
+  document.querySelectorAll("#category-tabs .filter-tab").forEach((tab) => {
+    const isSelected = (tab.getAttribute("data-category") || "all") === activeCategory;
+    tab.classList.toggle("is-active", isSelected);
+    tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+    tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+  });
+}
+
+function resetDossierFilters() {
+  state.dossierCategory = "all";
+  state.dossierCharge = "all";
+  const chargeSelect = document.getElementById("charge-filter");
+  if (chargeSelect) chargeSelect.value = "all";
+  updateCategoryTabUI("all");
+  renderDossierList();
 }
 
 function renderDossierList() {
   const container = document.getElementById("dossier-list");
   const statusEl = document.getElementById("dossier-status");
+  const resetBtn = document.getElementById("reset-dossier-filters");
   if (!container || !statusEl) return;
 
-  const filtered = state.dossiers.filter((dossier) => {
+  state.filteredDossiers = state.dossiers.filter((dossier) => {
     const catOk =
       state.dossierCategory === "all" || dossier.category === state.dossierCategory;
     const chargeOk = matchesChargeFilter(dossier, state.dossierCharge);
     return catOk && chargeOk;
   });
 
-  statusEl.textContent = `Mostrando ${filtered.length} de ${state.dossiers.length} expedientes documentados.`;
+  const isFiltered = state.dossierCategory !== "all" || state.dossierCharge !== "all";
+  if (resetBtn) resetBtn.hidden = !isFiltered;
+
+  statusEl.textContent = `Mostrando ${state.filteredDossiers.length} de ${state.dossiers.length} expedientes documentados.`;
   container.textContent = "";
 
-  if (filtered.length === 0) {
+  if (state.filteredDossiers.length === 0) {
     const empty = el("div", { className: "empty-state" });
     empty.appendChild(el("strong", null, "Sin expedientes para esa combinación de filtros"));
     empty.appendChild(
       el("span", null, "Pruebe seleccionando otra categoría o restableciendo el filtro de delito.")
     );
+    const actions = el("div", { className: "empty-actions" });
+    const btn = el("button", { type: "button", className: "btn btn--secondary" }, "Restablecer filtros");
+    btn.addEventListener("click", resetDossierFilters);
+    actions.appendChild(btn);
+    empty.appendChild(actions);
     container.appendChild(empty);
     return;
   }
 
-  for (const item of filtered) {
+  for (const item of state.filteredDossiers) {
     const rowBtn = el("button", {
       type: "button",
       className: "dossier-row",
@@ -216,9 +307,13 @@ function renderDossierList() {
     numCol.appendChild(el("small", null, `Pág. ${item.page}`));
 
     const identityCol = el("div", { className: "dossier-row__identity" });
-    identityCol.appendChild(el("span", { className: "dossier-row__name" }, item.displayName));
+    const nameEl = el("span", { className: "dossier-row__name" }, item.displayName);
+    identityCol.appendChild(nameEl);
+    if (item.nationality) {
+      identityCol.appendChild(el("span", { className: "nat-tag" }, item.nationality));
+    }
     identityCol.appendChild(el("span", { className: "dossier-row__role" }, item.role));
-    identityCol.appendChild(el("span", { className: "dossier-row__docid" }, item.docId));
+    identityCol.appendChild(el("span", { className: "dossier-row__docid", translate: "no" }, item.docId));
 
     const chargesCol = el("div", { className: "dossier-row__charges" });
     const visibleCharges = item.officialCharges.slice(0, 4);
@@ -246,10 +341,34 @@ function renderDossierList() {
   }
 }
 
+function updateRegistryFilterPillUI(activeFilter) {
+  document.querySelectorAll("#registry-type-filters .filter-pill").forEach((pill) => {
+    const isActive = (pill.getAttribute("data-filter") || "all") === activeFilter;
+    pill.classList.toggle("is-active", isActive);
+    pill.setAttribute("aria-pressed", isActive ? "true" : "false");
+  });
+}
+
+function resetRegistryFilters() {
+  state.searchQuery = "";
+  state.registryFilter = "all";
+  state.pageFilter = "all";
+  state.showAll = false;
+  const input = document.getElementById("registry-search");
+  const clearBtn = document.getElementById("search-clear");
+  const pageSelect = document.getElementById("page-filter");
+  if (input) input.value = "";
+  if (clearBtn) clearBtn.hidden = true;
+  if (pageSelect) pageSelect.value = "all";
+  updateRegistryFilterPillUI("all");
+  applyRegistryFilters();
+}
+
 function applyRegistryFilters() {
   const rawQuery = state.searchQuery.trim();
   const normalizedQuery = normalizeText(rawQuery);
   const compactQuery = normalizedQuery.replace(/[.\-\s]/g, "");
+  const numericTarget = rawQuery.replace(/^#/, "");
 
   state.filteredEntries = state.beneficiaries.filter((entry) => {
     if (state.registryFilter === "documented" && !state.dossiersByNumber.has(entry.n)) {
@@ -271,19 +390,7 @@ function applyRegistryFilters() {
     if (state.pageFilter !== "all" && String(entry.page) !== state.pageFilter) {
       return false;
     }
-    if (!normalizedQuery) return true;
-
-    const normName = normalizeText(entry.name);
-    const normDoc = normalizeText(entry.docId);
-    const compactDoc = normDoc.replace(/[.\-\s]/g, "");
-    const numStr = String(entry.n);
-
-    return (
-      normName.includes(normalizedQuery) ||
-      normDoc.includes(normalizedQuery) ||
-      (compactQuery.length >= 2 && compactDoc.includes(compactQuery)) ||
-      numStr === rawQuery.replace(/^#/, "")
-    );
+    return matchesQuery(entry, normalizedQuery, compactQuery, numericTarget);
   });
 
   state.currentPage = 1;
@@ -300,7 +407,7 @@ function renderRegistryTable() {
   const totalMatches = state.filteredEntries.length;
   const totalAll = state.beneficiaries.length;
 
-  const showToggle = totalMatches > PAGE_SIZE && totalMatches <= 1007;
+  const showToggle = totalMatches > PAGE_SIZE && totalMatches <= totalAll;
   toggleAllBtn.hidden = !showToggle;
   toggleAllBtn.textContent = state.showAll
     ? `Paginar de ${PAGE_SIZE} en ${PAGE_SIZE}`
@@ -336,6 +443,11 @@ function renderRegistryTable() {
         "Verifique la ortografía o pruebe buscando únicamente por un apellido, número de cédula sin puntos o pasaporte."
       )
     );
+    const actions = el("div", { className: "empty-actions" });
+    const resetBtn = el("button", { type: "button", className: "btn btn--secondary" }, "Limpiar búsqueda y filtros");
+    resetBtn.addEventListener("click", resetRegistryFilters);
+    actions.appendChild(resetBtn);
+    empty.appendChild(actions);
     td.appendChild(empty);
     tr.appendChild(td);
     tbody.appendChild(tr);
@@ -343,16 +455,17 @@ function renderRegistryTable() {
     return;
   }
 
+  const frag = document.createDocumentFragment();
   for (const entry of pageSlice) {
     const dossier = state.dossiersByNumber.get(entry.n);
     const tr = el("tr", { id: `registro-${entry.n}` });
 
-    const tdNum = el("td", { className: "col-num" }, String(entry.n));
+    const tdNum = el("td", { className: "col-num", translate: "no" }, String(entry.n));
 
-    const tdName = el("td", { className: "col-name" });
+    const tdName = el("td", { className: "col-name", translate: "no" });
     appendHighlightedText(tdName, entry.name, state.searchQuery);
 
-    const tdDoc = el("td", { className: "col-doc" });
+    const tdDoc = el("td", { className: "col-doc", translate: "no" });
     appendHighlightedText(tdDoc, entry.docId, state.searchQuery);
     if (entry.docType === "CC" || entry.docType === "E") {
       tdDoc.appendChild(el("span", { className: "doc-type-tag" }, docTypeLabel(entry.docType)));
@@ -390,7 +503,7 @@ function renderRegistryTable() {
     tr.appendChild(tdDoc);
     tr.appendChild(tdPage);
     tr.appendChild(tdAction);
-    tbody.appendChild(tr);
+    frag.appendChild(tr);
 
     if (!dossier && state.expandedRowNumber === entry.n) {
       const detailTr = el("tr", { className: "ledger-detail-row" });
@@ -403,7 +516,7 @@ function renderRegistryTable() {
       );
       const copyBtn = el("button", { type: "button", className: "text-btn" }, "Copiar enlace a este registro");
       copyBtn.addEventListener("click", () => {
-        const url = new URL(window.location.href);
+        const url = new URL(CANONICAL_URL);
         url.hash = `registro-${entry.n}`;
         copyToClipboard(url.toString(), `Enlace al registro N.° ${entry.n} copiado.`);
       });
@@ -411,10 +524,11 @@ function renderRegistryTable() {
       inner.appendChild(copyBtn);
       detailTd.appendChild(inner);
       detailTr.appendChild(detailTd);
-      tbody.appendChild(detailTr);
+      frag.appendChild(detailTr);
     }
   }
 
+  tbody.appendChild(frag);
   renderPagination(paginationEl, totalPages);
 }
 
@@ -439,7 +553,7 @@ function renderPagination(container, totalPages) {
   let prevNum = 0;
   for (const num of sorted) {
     if (prevNum && num - prevNum > 1) {
-      controls.appendChild(el("span", { className: "page-ellipsis" }, "…"));
+      controls.appendChild(el("span", { className: "page-ellipsis", "aria-hidden": "true" }, "…"));
     }
     const btn = el(
       "button",
@@ -447,6 +561,7 @@ function renderPagination(container, totalPages) {
         type: "button",
         className: num === state.currentPage ? "page-btn is-active" : "page-btn",
         "aria-current": num === state.currentPage ? "page" : null,
+        "aria-label": `Ir a la página ${num}`,
       },
       String(num)
     );
@@ -560,6 +675,41 @@ function renderDecreeFolio() {
   container.appendChild(sigWrap);
 }
 
+function getDrawerNavList() {
+  return state.filteredDossiers.length > 0 ? state.filteredDossiers : state.dossiers;
+}
+
+function updateDrawerFooter(gazetteNumber) {
+  const prevBtn = document.getElementById("drawer-prev");
+  const nextBtn = document.getElementById("drawer-next");
+  const posEl = document.getElementById("drawer-position");
+  if (!prevBtn || !nextBtn || !posEl) return;
+
+  const navList = getDrawerNavList();
+  const idx = navList.findIndex((item) => item.gazetteNumber === gazetteNumber);
+  if (idx === -1) {
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+    posEl.textContent = "";
+    return;
+  }
+
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx >= navList.length - 1;
+  posEl.textContent = `${idx + 1} / ${navList.length}`;
+}
+
+function stepDrawer(delta) {
+  if (state.activeDrawerNumber === null) return;
+  const navList = getDrawerNavList();
+  const idx = navList.findIndex((item) => item.gazetteNumber === state.activeDrawerNumber);
+  if (idx === -1) return;
+  const target = navList[idx + delta];
+  if (target) {
+    openDossierDrawer(target.gazetteNumber, state.lastFocusedElement);
+  }
+}
+
 function openDossierDrawer(gazetteNumber, triggerEl) {
   const dossier = state.dossiersByNumber.get(gazetteNumber);
   if (!dossier) return;
@@ -572,23 +722,31 @@ function openDossierDrawer(gazetteNumber, triggerEl) {
   if (!drawer || !backdrop || !badge || !pageEl || !body) return;
 
   state.activeDrawerNumber = gazetteNumber;
-  state.lastFocusedElement = triggerEl || document.activeElement;
+  if (triggerEl && triggerEl !== state.lastFocusedElement) {
+    state.lastFocusedElement = triggerEl;
+  } else if (!state.lastFocusedElement) {
+    state.lastFocusedElement = document.activeElement;
+  }
 
   badge.textContent = `N.° ${dossier.gazetteNumber} · ${dossier.docId}`;
   pageEl.textContent = `Gaceta pág. ${dossier.page}`;
 
   body.textContent = "";
   const categoryLabel = state.categoriesById.get(dossier.category) || "Expediente público";
-  body.appendChild(el("p", { className: "drawer-kicker" }, categoryLabel));
+  const kicker = el("p", { className: "drawer-kicker" }, categoryLabel);
+  if (dossier.nationality) {
+    kicker.appendChild(document.createTextNode(` · ${dossier.nationality}`));
+  }
+  body.appendChild(kicker);
   body.appendChild(el("h2", { className: "drawer-title", id: "drawer-title" }, dossier.displayName));
-  body.appendChild(el("p", { className: "drawer-official-name" }, `En Gaceta Oficial: ${dossier.officialName}`));
+  body.appendChild(el("p", { className: "drawer-official-name", translate: "no" }, `En Gaceta Oficial: ${dossier.officialName}`));
   body.appendChild(el("p", { className: "drawer-role" }, dossier.role));
   if (dossier.timelineNote) {
     body.appendChild(el("p", { className: "drawer-timeline" }, dossier.timelineNote));
   }
 
   const prosecutionSec = el("div", { className: "drawer-section" });
-  prosecutionSec.appendChild(el("h3", null, "Acusación oficial reportada (Ministerio Público / tribunales)"));
+  prosecutionSec.appendChild(el("h3", null, "Acusación o señalamiento oficial reportado"));
   const chargeList = el("div", { className: "drawer-charges" });
   for (const charge of dossier.officialCharges) {
     chargeList.appendChild(el("span", { className: "charge-chip charge-chip--crimson" }, charge));
@@ -598,7 +756,7 @@ function openDossierDrawer(gazetteNumber, triggerEl) {
   body.appendChild(prosecutionSec);
 
   const defenseSec = el("div", { className: "drawer-section" });
-  defenseSec.appendChild(el("h3", null, "Contexto de defensa y organizaciones de DD. HH."));
+  defenseSec.appendChild(el("h3", null, "Contexto de defensa, ONG y organismos internacionales"));
   defenseSec.appendChild(el("p", null, dossier.defenseAndNgoContext));
   body.appendChild(defenseSec);
 
@@ -616,9 +774,13 @@ function openDossierDrawer(gazetteNumber, triggerEl) {
   sourcesSec.appendChild(srcList);
   body.appendChild(sourcesSec);
 
+  body.scrollTop = 0;
+  updateDrawerFooter(gazetteNumber);
+
   backdrop.hidden = false;
   drawer.classList.add("is-open");
   drawer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("drawer-open");
   drawer.focus();
 
   if (window.location.hash !== `#registro-${gazetteNumber}`) {
@@ -634,6 +796,7 @@ function closeDossierDrawer() {
   drawer.classList.remove("is-open");
   drawer.setAttribute("aria-hidden", "true");
   backdrop.hidden = true;
+  document.body.classList.remove("drawer-open");
   state.activeDrawerNumber = null;
 
   if (window.location.hash.startsWith("#registro-")) {
@@ -642,6 +805,13 @@ function closeDossierDrawer() {
   if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
     state.lastFocusedElement.focus();
   }
+  state.lastFocusedElement = null;
+}
+
+function getFocusableElements(container) {
+  return [...container.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )].filter((node) => node.offsetParent !== null);
 }
 
 function escapeCsvCell(value) {
@@ -665,6 +835,7 @@ function exportFilteredCsv() {
     "Tipo_Documento",
     "Pagina_Gaceta",
     "Tiene_Expediente_Documentado",
+    "Nacionalidad_Reportada",
     "Cargos_Reportados_Fuentes_Publicas",
     "Fuentes_Expediente",
   ];
@@ -679,6 +850,7 @@ function exportFilteredCsv() {
       entry.docType,
       entry.page,
       dossier ? "SI" : "NO",
+      dossier ? (dossier.nationality || "") : "",
       dossier ? dossier.officialCharges.join(" | ") : "",
       dossier ? dossier.sources.join(" | ") : "",
     ];
@@ -698,15 +870,54 @@ function exportFilteredCsv() {
   showToast(`Exportados ${formatNumberEs(state.filteredEntries.length)} registros en CSV.`);
 }
 
+function buildShareableRegistryUrl() {
+  const url = new URL(window.location.href);
+  if (state.searchQuery.trim()) {
+    url.searchParams.set("q", state.searchQuery.trim());
+  } else {
+    url.searchParams.delete("q");
+  }
+  if (state.registryFilter !== "all") {
+    url.searchParams.set("tipo", state.registryFilter);
+  } else {
+    url.searchParams.delete("tipo");
+  }
+  if (state.pageFilter !== "all") {
+    url.searchParams.set("pag", state.pageFilter);
+  } else {
+    url.searchParams.delete("pag");
+  }
+  url.hash = "registro";
+  return url.toString();
+}
+
 function handleInitialUrlState() {
   const params = new URLSearchParams(window.location.search);
   const q = params.get("q");
+  const tipo = params.get("tipo");
+  const pag = params.get("pag");
+  let shouldScrollRegistry = false;
+
+  if (tipo && ["all", "documented", "V", "PASAPORTE", "OTHER_DOC"].includes(tipo)) {
+    state.registryFilter = tipo;
+    updateRegistryFilterPillUI(tipo);
+    shouldScrollRegistry = true;
+  }
+  if (pag && ["all", "1", "2", "3", "4", "5", "6", "7"].includes(pag)) {
+    state.pageFilter = pag;
+    const pageSelect = document.getElementById("page-filter");
+    if (pageSelect) pageSelect.value = pag;
+    shouldScrollRegistry = true;
+  }
   if (q) {
     state.searchQuery = q;
     const input = document.getElementById("registry-search");
     const clearBtn = document.getElementById("search-clear");
     if (input) input.value = q;
     if (clearBtn) clearBtn.hidden = !q;
+    shouldScrollRegistry = true;
+  }
+  if (shouldScrollRegistry) {
     applyRegistryFilters();
     const section = document.getElementById("registro");
     if (section) section.scrollIntoView({ behavior: "auto", block: "start" });
@@ -731,22 +942,109 @@ function handleInitialUrlState() {
   }
 }
 
+function initScrollSpyAndBackToTop() {
+  const navLinks = [...document.querySelectorAll('#site-nav a[href^="#"]')];
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((link) => {
+              if (link.getAttribute("href") === id) {
+                link.setAttribute("aria-current", "location");
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
+          }
+        }
+      },
+      { rootMargin: "-25% 0px -65% 0px", threshold: 0 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  const backBtn = document.getElementById("back-to-top");
+  if (backBtn) {
+    const onScroll = () => {
+      backBtn.hidden = window.scrollY < 600;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    backBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    onScroll();
+  }
+}
+
 function bindEvents() {
-  // Dossier category tabs
-  document.querySelectorAll("#category-tabs .filter-tab").forEach((tab) => {
+  // Hero quick search
+  const heroForm = document.getElementById("hero-search-form");
+  const heroInput = document.getElementById("hero-search");
+  const heroHint = document.getElementById("hero-search-hint");
+  if (heroInput && heroHint) {
+    heroInput.addEventListener("input", () => {
+      const q = heroInput.value.trim();
+      if (!q || !state.beneficiaries.length) {
+        heroHint.textContent = "";
+        return;
+      }
+      const norm = normalizeText(q);
+      const compact = norm.replace(/[.\-\s]/g, "");
+      const numTarget = q.replace(/^#/, "");
+      const matches = state.beneficiaries.filter((entry) =>
+        matchesQuery(entry, norm, compact, numTarget)
+      ).length;
+      heroHint.textContent =
+        matches === 1
+          ? "1 coincidencia en la Gaceta N.° 7.110. Presione Enter para verla."
+          : `${formatNumberEs(matches)} coincidencias en la Gaceta N.° 7.110. Presione Enter para verlas.`;
+    });
+  }
+  if (heroForm && heroInput) {
+    heroForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const q = heroInput.value.trim();
+      state.searchQuery = q;
+      const regInput = document.getElementById("registry-search");
+      const clearBtn = document.getElementById("search-clear");
+      if (regInput) regInput.value = q;
+      if (clearBtn) clearBtn.hidden = !q;
+      applyRegistryFilters();
+      const section = document.getElementById("registro");
+      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (regInput) regInput.focus({ preventScroll: true });
+    });
+  }
+
+  // Dossier category tabs + WAI-ARIA arrow-key navigation
+  const tabs = [...document.querySelectorAll("#category-tabs .filter-tab")];
+  tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => {
-      document.querySelectorAll("#category-tabs .filter-tab").forEach((t) => {
-        t.classList.remove("is-active");
-        t.setAttribute("aria-selected", "false");
-      });
-      tab.classList.add("is-active");
-      tab.setAttribute("aria-selected", "true");
       state.dossierCategory = tab.getAttribute("data-category") || "all";
+      updateCategoryTabUI(state.dossierCategory);
       renderDossierList();
+    });
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex = null;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        tabs[nextIndex].click();
+      }
     });
   });
 
-  // Dossier charge dropdown
+  // Dossier charge dropdown & reset
   const chargeFilter = document.getElementById("charge-filter");
   if (chargeFilter) {
     chargeFilter.addEventListener("change", () => {
@@ -754,17 +1052,26 @@ function bindEvents() {
       renderDossierList();
     });
   }
+  const resetDossierBtn = document.getElementById("reset-dossier-filters");
+  if (resetDossierBtn) {
+    resetDossierBtn.addEventListener("click", resetDossierFilters);
+  }
 
-  // Registry search input
+  // Registry search input (debounced 80ms)
   const searchInput = document.getElementById("registry-search");
   const clearBtn = document.getElementById("search-clear");
   if (searchInput && clearBtn) {
     searchInput.addEventListener("input", () => {
-      state.searchQuery = searchInput.value;
-      clearBtn.hidden = !searchInput.value;
-      applyRegistryFilters();
+      const value = searchInput.value;
+      clearBtn.hidden = !value;
+      if (state.searchTimer) clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(() => {
+        state.searchQuery = value;
+        applyRegistryFilters();
+      }, 80);
     });
     clearBtn.addEventListener("click", () => {
+      if (state.searchTimer) clearTimeout(state.searchTimer);
       searchInput.value = "";
       state.searchQuery = "";
       clearBtn.hidden = true;
@@ -776,11 +1083,8 @@ function bindEvents() {
   // Registry type filter pills
   document.querySelectorAll("#registry-type-filters .filter-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
-      document.querySelectorAll("#registry-type-filters .filter-pill").forEach((p) => {
-        p.classList.remove("is-active");
-      });
-      pill.classList.add("is-active");
       state.registryFilter = pill.getAttribute("data-filter") || "all";
+      updateRegistryFilterPillUI(state.registryFilter);
       applyRegistryFilters();
     });
   });
@@ -807,14 +1111,7 @@ function bindEvents() {
   const copySearchBtn = document.getElementById("copy-search-link");
   if (copySearchBtn) {
     copySearchBtn.addEventListener("click", () => {
-      const url = new URL(window.location.href);
-      if (state.searchQuery.trim()) {
-        url.searchParams.set("q", state.searchQuery.trim());
-      } else {
-        url.searchParams.delete("q");
-      }
-      url.hash = "registro";
-      copyToClipboard(url.toString(), "Enlace de búsqueda copiado al portapapeles.");
+      copyToClipboard(buildShareableRegistryUrl(), "Enlace de búsqueda copiado al portapapeles.");
     });
   }
 
@@ -824,24 +1121,81 @@ function bindEvents() {
     exportBtn.addEventListener("click", exportFilteredCsv);
   }
 
-  // Drawer close / backdrop / copy
+  // Drawer controls
   const closeBtn = document.getElementById("drawer-close");
   const backdrop = document.getElementById("drawer-backdrop");
-  const drawerCopyBtn = document.getElementById("drawer-copy-link");
+  const drawerCopyLinkBtn = document.getElementById("drawer-copy-link");
+  const drawerCopyCitationBtn = document.getElementById("drawer-copy-citation");
+  const prevBtn = document.getElementById("drawer-prev");
+  const nextBtn = document.getElementById("drawer-next");
+
   if (closeBtn) closeBtn.addEventListener("click", closeDossierDrawer);
   if (backdrop) backdrop.addEventListener("click", closeDossierDrawer);
-  if (drawerCopyBtn) {
-    drawerCopyBtn.addEventListener("click", () => {
+  if (prevBtn) prevBtn.addEventListener("click", () => stepDrawer(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => stepDrawer(1));
+
+  if (drawerCopyLinkBtn) {
+    drawerCopyLinkBtn.addEventListener("click", () => {
       if (!state.activeDrawerNumber) return;
-      const url = new URL(window.location.href);
+      const url = new URL(CANONICAL_URL);
       url.hash = `registro-${state.activeDrawerNumber}`;
       copyToClipboard(url.toString(), `Enlace al expediente N.° ${state.activeDrawerNumber} copiado.`);
     });
   }
 
+  if (drawerCopyCitationBtn) {
+    drawerCopyCitationBtn.addEventListener("click", () => {
+      const dossier = state.dossiersByNumber.get(state.activeDrawerNumber);
+      if (!dossier) return;
+      const citation = `${dossier.displayName} (${dossier.officialName}, ${dossier.docId}) — N.° ${dossier.gazetteNumber}, pág. ${dossier.page}, Gaceta Oficial N.° 7.110 Extraordinaria / Decreto N.° 5.476 (14 dic. 2026). ${CANONICAL_URL}#registro-${dossier.gazetteNumber}`;
+      copyToClipboard(citation, "Cita oficial copiada al portapapeles.");
+    });
+  }
+
+  // Global keyboard shortcuts: Escape, Focus Trap, ArrowLeft/Right in drawer, '/' for search
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && state.activeDrawerNumber !== null) {
-      closeDossierDrawer();
+    if (state.activeDrawerNumber !== null) {
+      if (event.key === "Escape") {
+        closeDossierDrawer();
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepDrawer(-1);
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepDrawer(1);
+        return;
+      }
+      if (event.key === "Tab") {
+        const drawer = document.getElementById("dossier-drawer");
+        if (!drawer) return;
+        const focusable = getFocusableElements(drawer);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === drawer)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
+
+    const activeTag = document.activeElement ? document.activeElement.tagName : "";
+    const inField = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
+    if (event.key === "/" && !inField && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      const target = document.getElementById("registry-search");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.focus({ preventScroll: true });
+      }
     }
   });
 }
@@ -849,14 +1203,17 @@ function bindEvents() {
 function hydrateStats() {
   if (state.sourceMeta && state.sourceMeta.countsByDocType) {
     const c = state.sourceMeta.countsByDocType;
+    const totalDossiers = state.dossiers.length;
     const map = {
       "stat-total": formatNumberEs(state.sourceMeta.totalCount),
       "stat-v": formatNumberEs(c.V),
       "stat-p": formatNumberEs(c.PASAPORTE),
       "stat-cc": formatNumberEs(c.CC),
       "stat-e": formatNumberEs(c.E),
-      "stat-dossiers": formatNumberEs(state.dossiers.length),
-      "nav-dossier-count": String(state.dossiers.length),
+      "stat-dossiers": formatNumberEs(totalDossiers),
+      "nav-dossier-count": String(totalDossiers),
+      "lead-dossier-count": `${totalDossiers} expedientes públicos documentados`,
+      "pill-documented": `Con expediente (${totalDossiers})`,
     };
     for (const [id, text] of Object.entries(map)) {
       const node = document.getElementById(id);
@@ -865,8 +1222,25 @@ function hydrateStats() {
   }
 }
 
-async function init() {
-  bindEvents();
+function renderLoadError(message) {
+  const targets = ["registry-count", "dossier-list", "decree-folio", "charge-bars"];
+  for (const id of targets) {
+    const node = document.getElementById(id);
+    if (!node) continue;
+    node.textContent = "";
+    const wrap = el("div", { className: "empty-state" });
+    wrap.appendChild(el("strong", null, "No se pudieron cargar los datos"));
+    wrap.appendChild(el("span", null, `${message} Verifique su conexión o intente recargar.`));
+    const actions = el("div", { className: "empty-actions" });
+    const retryBtn = el("button", { type: "button", className: "btn btn--secondary" }, "Reintentar carga");
+    retryBtn.addEventListener("click", loadArchiveData);
+    actions.appendChild(retryBtn);
+    wrap.appendChild(actions);
+    node.appendChild(wrap);
+  }
+}
+
+async function loadArchiveData() {
   try {
     const [beneficiariesRes, dossiersRes, decreeRes] = await Promise.all([
       fetch("data/beneficiaries.json"),
@@ -875,7 +1249,7 @@ async function init() {
     ]);
 
     if (!beneficiariesRes.ok || !dossiersRes.ok || !decreeRes.ok) {
-      throw new Error("No se pudieron cargar los archivos JSON del archivo documental.");
+      throw new Error("El servidor no devolvió los archivos JSON esperados.");
     }
 
     const beneficiariesPayload = await beneficiariesRes.json();
@@ -883,10 +1257,18 @@ async function init() {
     const decreePayload = await decreeRes.json();
 
     state.sourceMeta = beneficiariesPayload.source;
-    state.beneficiaries = beneficiariesPayload.entries;
+    state.beneficiaries = beneficiariesPayload.entries.map((entry) => ({
+      ...entry,
+      _normName: normalizeText(entry.name),
+      _normDoc: normalizeText(entry.docId),
+      _compactDoc: normalizeText(entry.docId).replace(/[.\-\s]/g, ""),
+      _numStr: String(entry.n),
+    }));
     state.dossiers = dossiersPayload.cases;
     state.decree = decreePayload;
 
+    state.categoriesById.clear();
+    state.dossiersByNumber.clear();
     for (const cat of dossiersPayload.categories || []) {
       state.categoriesById.set(cat.id, cat.label);
     }
@@ -895,24 +1277,22 @@ async function init() {
     }
 
     hydrateStats();
+    renderChargeChart();
     renderDossierList();
     applyRegistryFilters();
     renderDecreeFolio();
     handleInitialUrlState();
   } catch (err) {
     const msg =
-      err instanceof Error
-        ? err.message
-        : "Error inesperado al cargar los datos.";
-    const countEl = document.getElementById("registry-count");
-    if (countEl) {
-      countEl.textContent = `${msg} Asegúrese de abrir el sitio desde un servidor HTTP local (por ejemplo: python -m http.server 8080).`;
-    }
-    const listEl = document.getElementById("dossier-list");
-    if (listEl) listEl.textContent = msg;
-    const folioEl = document.getElementById("decree-folio");
-    if (folioEl) folioEl.textContent = msg;
+      err instanceof Error ? err.message : "Error inesperado al cargar los datos.";
+    renderLoadError(msg);
   }
+}
+
+function init() {
+  bindEvents();
+  initScrollSpyAndBackToTop();
+  loadArchiveData();
 }
 
 document.addEventListener("DOMContentLoaded", init);
