@@ -108,6 +108,12 @@ def verify_documented_cases(by_num: dict[int, dict[str, object]]) -> None:
     for cat, expected in EXPECTED_CATEGORIES.items():
         assert cat_counts[cat] == expected, f"Category {cat}: expected {expected}, got {cat_counts[cat]}"
 
+    by_case_num = {int(c["gazetteNumber"]): c for c in cases}
+    for num in (58, 119):
+        assert by_case_num[num].get("profileTag") == "Exfuncionario chavista / disidente", (
+            f"Missing/unexpected profileTag on #{num}: {by_case_num[num].get('profileTag')!r}"
+        )
+
     print(f"[PASS] documented_cases.json: {expected_total} dossiers verbatim-matched, categories={dict(cat_counts)}")
 
 
@@ -130,6 +136,18 @@ def verify_assets_and_quality() -> None:
     with Image.open(og_path) as img:
         assert img.size == (1200, 630), f"og-card.png size {img.size} != (1200, 630)"
 
+    post_path = PROJECT_DIR / "social-post-1.png"
+    assert post_path.exists(), "social-post-1.png missing"
+    with Image.open(post_path) as img:
+        assert img.size == (1200, 675), f"social-post-1.png size {img.size} != (1200, 675)"
+
+    gif_path = PROJECT_DIR / "social-preview.gif"
+    assert gif_path.exists(), "social-preview.gif missing"
+    assert gif_path.stat().st_size < 2_000_000, f"social-preview.gif too large: {gif_path.stat().st_size}"
+    with Image.open(gif_path) as img:
+        assert img.size == (1200, 675), f"social-preview.gif size {img.size} != (1200, 675)"
+        assert getattr(img, "n_frames", 1) >= 5, f"social-preview.gif frames={getattr(img, 'n_frames', 1)}"
+
     fav_path = PROJECT_DIR / "favicon.svg"
     assert fav_path.exists(), "favicon.svg missing"
     assert "<svg" in fav_path.read_text(encoding="utf-8"), "favicon.svg invalid"
@@ -143,7 +161,7 @@ def verify_assets_and_quality() -> None:
         assert token in css, f"styles.css missing {token}"
     assert "transition: all" not in css, "styles.css contains disallowed 'transition: all'"
 
-    print("[PASS] assets & web quality checks: og-card.png 1200x630, favicon.svg, meta tags, CSS audit rules OK")
+    print("[PASS] assets & web quality checks: og-card.png, social-post-1.png, social-preview.gif, favicon.svg, meta tags, CSS audit rules OK")
 
 
 def verify_neutrality_security_and_paths() -> None:
@@ -170,7 +188,7 @@ def verify_neutrality_security_and_paths() -> None:
     for path in PROJECT_DIR.rglob("*"):
         if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts:
             continue
-        if path.suffix.lower() in {".png", ".pdf", ".pyc"}:
+        if path.suffix.lower() in {".png", ".gif", ".pdf", ".pyc"}:
             continue
         text = path.read_text(encoding="utf-8")
         for marker in local_markers:
@@ -196,6 +214,8 @@ def verify_http_serving() -> None:
                 ("app.js", "text"),
                 ("favicon.svg", "text"),
                 ("og-card.png", "binary"),
+                ("social-post-1.png", "binary"),
+                ("social-preview.gif", "binary"),
                 ("data/beneficiaries.json", "json"),
                 ("data/documented_cases.json", "json"),
                 ("data/decree.json", "json"),

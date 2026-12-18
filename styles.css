@@ -810,6 +810,26 @@ a:hover {
   vertical-align: middle;
 }
 
+.profile-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: oklch(0.36 0.085 65);
+  background: oklch(0.94 0.036 80);
+  border: 1px solid color-mix(in oklch, var(--accent-ochre) 42%, var(--rule));
+  padding: 0.08rem 0.42rem;
+  vertical-align: middle;
+}
+
+.drawer-profile-tag {
+  display: inline-block;
+  margin-top: 0.5rem;
+  margin-left: 0;
+}
+
 /* Form controls */
 .field-label {
   display: block;

@@ -195,8 +195,8 @@
       "docId": "V-6.368.196",
       "page": 2,
       "category": "militar",
-      "role": "Mayor General (r) y exministro de Relaciones Interiores, Justicia y Paz",
-      "timelineNote": "Detenido en 2018; excarcelado y trasladado a España en enero de 2023",
+      "role": "Mayor General (r), exdirector de la DISIP y del SEBIN (2010–2014) y exministro de Relaciones Interiores, Justicia y Paz (2013–2014) durante los gobiernos de Hugo Chávez y Nicolás Maduro",
+      "timelineNote": "Participante del 4F-1992 y figura del chavismo hasta octubre de 2014; detenido en 2018 tras pasar a la disidencia; excarcelado y trasladado a España en enero de 2023",
       "officialCharges": [
         "Instigación a la rebelión (único cargo remanente)",
         "Traición a la patria (sobreseído en 2021)",
@@ -204,13 +204,18 @@
         "Motín (sobreseído en 2021)"
       ],
       "prosecutionSummary": "Tras distanciarse del oficialismo, fue arrestado en 2018 por el SEBIN e imputado por seis cargos militares y de seguridad. En julio de 2021 un tribunal militar sobreseyó cinco cargos y mantuvo subsistente el juicio por instigación a la rebelión.",
-      "defenseAndNgoContext": "Su defensa denunció una causa de motivación política contra un exfuncionario convertido en disidente. Salió a España tras su excarcelación en enero de 2023.",
+      "defenseAndNgoContext": "Organizaciones como Amnistía Internacional, Human Rights Watch y la CIDH cuestionaron su gestión al frente del SEBIN y del Ministerio de Interior durante las protestas de 2014 por denuncias de uso excesivo de la fuerza y detenciones arbitrarias. Años después, tras distanciarse de Nicolás Maduro y fundar el movimiento disidente Desafío de Todos, fue arrestado en 2018; su defensa denunció persecución política y deterioro de salud. Su inclusión en el Decreto N.° 5.476 ha generado debate público.",
       "pardonEffect": "Extinción de la acción penal remanente en Venezuela conforme al Decreto N.° 5.476.",
       "sources": [
         "Efecto Cocuyo",
         "El País",
+        "El Tiempo",
+        "El Nacional",
+        "Transparencia Venezuela",
+        "CNN",
         "Infobae"
-      ]
+      ],
+      "profileTag": "Exfuncionario chavista / disidente"
     },
     {
       "gazetteNumber": 65,
@@ -556,20 +561,21 @@
       "docId": "V-9.280.216",
       "page": 2,
       "category": "politica",
-      "role": "Exgobernador del estado Monagas (2004–2012)",
+      "role": "Exgobernador del estado Monagas (2004–2012) por el PSUV; exdirigente del chavismo que rompió con el partido oficialista en 2012",
       "timelineNote": "Investigaciones penales y solicitud de antejuicio de mérito tras su ruptura con el oficialismo",
       "officialCharges": [
         "Corrupción (denuncias fiscales)",
         "Señalamientos penales tras disidencia"
       ],
-      "prosecutionSummary": "Tras romper con el oficialismo y pasar a la oposición, su administración fue objeto de denuncias de corrupción, investigaciones penales y solicitudes de antejuicio de mérito ante la Fiscalía General.",
-      "defenseAndNgoContext": "Su entorno y sectores opositores señalaron persecución política motivada por su distanciamiento del gobierno.",
+      "prosecutionSummary": "Tras ocupar la gobernación de Monagas por el PSUV y romper posteriormente con el oficialismo, su administración fue objeto de denuncias por presunta corrupción, investigaciones penales y solicitudes de antejuicio de mérito ante la Fiscalía General.",
+      "defenseAndNgoContext": "Su caso ilustra la heterogeneidad del listado: mientras sectores críticos señalan los expedientes de presunta corrupción abiertos sobre su gestión, su entorno sostuvo que las causas respondieron a represalias políticas tras su salida del PSUV.",
       "pardonEffect": "Extinción de la acción penal respecto a las causas incluidas bajo el Artículo 1° del Decreto N.° 5.476.",
       "sources": [
         "El País",
         "Connectas",
         "Gaceta Oficial N.° 7.110"
-      ]
+      ],
+      "profileTag": "Exfuncionario chavista / disidente"
     },
     {
       "gazetteNumber": 136,

@@ -312,6 +312,9 @@ function renderDossierList() {
     if (item.nationality) {
       identityCol.appendChild(el("span", { className: "nat-tag" }, item.nationality));
     }
+    if (item.profileTag) {
+      identityCol.appendChild(el("span", { className: "profile-tag" }, item.profileTag));
+    }
     identityCol.appendChild(el("span", { className: "dossier-row__role" }, item.role));
     identityCol.appendChild(el("span", { className: "dossier-row__docid", translate: "no" }, item.docId));
 
@@ -740,6 +743,9 @@ function openDossierDrawer(gazetteNumber, triggerEl) {
   body.appendChild(kicker);
   body.appendChild(el("h2", { className: "drawer-title", id: "drawer-title" }, dossier.displayName));
   body.appendChild(el("p", { className: "drawer-official-name", translate: "no" }, `En Gaceta Oficial: ${dossier.officialName}`));
+  if (dossier.profileTag) {
+    body.appendChild(el("span", { className: "profile-tag drawer-profile-tag" }, dossier.profileTag));
+  }
   body.appendChild(el("p", { className: "drawer-role" }, dossier.role));
   if (dossier.timelineNote) {
     body.appendChild(el("p", { className: "drawer-timeline" }, dossier.timelineNote));
@@ -835,6 +841,7 @@ function exportFilteredCsv() {
     "Tipo_Documento",
     "Pagina_Gaceta",
     "Tiene_Expediente_Documentado",
+    "Perfil_Adicional",
     "Nacionalidad_Reportada",
     "Cargos_Reportados_Fuentes_Publicas",
     "Fuentes_Expediente",
@@ -850,6 +857,7 @@ function exportFilteredCsv() {
       entry.docType,
       entry.page,
       dossier ? "SI" : "NO",
+      dossier ? (dossier.profileTag || "") : "",
       dossier ? (dossier.nationality || "") : "",
       dossier ? dossier.officialCharges.join(" | ") : "",
       dossier ? dossier.sources.join(" | ") : "",
