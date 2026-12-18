@@ -1,0 +1,680 @@
+{
+  "metadata": {
+    "description": "Expedientes públicos documentados de 27 personas incluidas en el Artículo 1° del Decreto N.° 5.476 (Gaceta Oficial Extraordinaria N.° 7.110). La Gaceta Oficial no publica cargos individuales; esta sección recopila únicamente acusaciones públicas atribuidas al Ministerio Público o tribunales y contexto reportado por organizaciones de derechos humanos y prensa.",
+    "cutoffDate": "2026-12-18",
+    "totalDocumented": 27
+  },
+  "categories": [
+    {
+      "id": "politica",
+      "label": "Dirigentes y equipo político"
+    },
+    {
+      "id": "militar",
+      "label": "Militares y seguridad"
+    },
+    {
+      "id": "sociedad",
+      "label": "Periodistas, DD. HH. y exfuncionarios"
+    }
+  ],
+  "cases": [
+    {
+      "gazetteNumber": 77,
+      "officialName": "PERKINS ASDRUBAL ROCHA CONTRERAS",
+      "displayName": "Perkins Rocha",
+      "docId": "V-7.211.997",
+      "page": 2,
+      "category": "politica",
+      "role": "Abogado y asesor jurídico de Vente Venezuela y del equipo de María Corina Machado",
+      "timelineNote": "Arresto domiciliario y liberación plena reportada en diciembre de 2026",
+      "officialCharges": [
+        "Conspiración",
+        "Asociación para delinquir",
+        "Legitimación de capitales",
+        "Terrorismo",
+        "Traición a la patria"
+      ],
+      "prosecutionSummary": "El Ministerio Público anunció imputaciones en su contra bajo un bloque de cargos vinculados a presuntas tramas conspirativas y planes desestabilizadores contra el orden público.",
+      "defenseAndNgoContext": "Organizaciones de derechos humanos y la oposición calificaron su proceso como persecución política. Antes de la publicación oficial de la Gaceta N.° 7.110, Rocha advirtió públicamente sobre la incertidumbre jurídica respecto a las condiciones exactas de su libertad.",
+      "pardonEffect": "Extinción de la acción penal o de la condena y cese inmediato de medidas de coerción personal conforme al Artículo 1° del Decreto N.° 5.476 y al Artículo 29 del Código Orgánico Procesal Penal (COPP).",
+      "sources": [
+        "Ministerio Público",
+        "CNN",
+        "Efecto Cocuyo",
+        "Foro Penal",
+        "Los Angeles Times"
+      ]
+    },
+    {
+      "gazetteNumber": 70,
+      "officialName": "MAGALLI AUXILIADORA MEDA PADRON",
+      "displayName": "Magalli Meda",
+      "docId": "V-6.916.785",
+      "page": 2,
+      "category": "politica",
+      "role": "Jefa del comando de campaña de María Corina Machado (Vente Venezuela)",
+      "timelineNote": "Orden de aprehensión (2024); permaneció asilada en la Embajada de Argentina en Caracas",
+      "officialCharges": [
+        "Conspiración",
+        "Traición a la patria",
+        "Asociación para delinquir",
+        "Legitimación de capitales",
+        "Terrorismo"
+      ],
+      "prosecutionSummary": "El Ministerio Público la vinculó en 2024 a supuestas tramas desestabilizadoras e imputó delitos políticos y financieros ante tribunales con competencia en terrorismo.",
+      "defenseAndNgoContext": "Permaneció resguardada en la sede diplomática de Argentina en Caracas. Organizaciones como PROVEA y la dirigencia opositora rechazaron las acusaciones y las describieron como persecución política.",
+      "pardonEffect": "Extinción de la acción penal y cese de medidas de coerción personal vigentes en territorio venezolano bajo el Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Efecto Cocuyo",
+        "PROVEA",
+        "Primera Edición COL"
+      ]
+    },
+    {
+      "gazetteNumber": 82,
+      "officialName": "HENRY GUSTAVO ALVIAREZ ALVIAREZ",
+      "displayName": "Henry Alviárez",
+      "docId": "V-7.410.458",
+      "page": 2,
+      "category": "politica",
+      "role": "Coordinador nacional de organización de Vente Venezuela",
+      "timelineNote": "Anuncio fiscal e imputación en marzo de 2024",
+      "officialCharges": [
+        "Conspiración",
+        "Asociación para delinquir",
+        "Legitimación de capitales",
+        "Terrorismo",
+        "Traición a la patria"
+      ],
+      "prosecutionSummary": "La Fiscalía General anunció su detención e imputación en marzo de 2024 señalándolo de presunta participación en planes conspirativos atribuidos al equipo opositor.",
+      "defenseAndNgoContext": "Organizaciones de derechos humanos y su partido político calificaron su detención como arbitraria y de carácter estrictamente político.",
+      "pardonEffect": "Extinción de la acción penal o de la condena y cese inmediato de medidas de coerción personal conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Efecto Cocuyo",
+        "PROVEA",
+        "Clarín"
+      ]
+    },
+    {
+      "gazetteNumber": 101,
+      "officialName": "DIGNORA ANTONIA HERNÁNDEZ CASTRO",
+      "displayName": "Dignora Hernández",
+      "docId": "V-8.519.853",
+      "page": 2,
+      "category": "politica",
+      "role": "Secretaria política nacional de Vente Venezuela y exdiputada",
+      "timelineNote": "Detención e imputación anunciada en marzo de 2024",
+      "officialCharges": [
+        "Conspiración",
+        "Asociación para delinquir",
+        "Legitimación de capitales",
+        "Terrorismo",
+        "Traición a la patria"
+      ],
+      "prosecutionSummary": "El Ministerio Público la vinculó en marzo de 2024 al mismo bloque de acusaciones dirigido contra integrantes de la dirección nacional de Vente Venezuela.",
+      "defenseAndNgoContext": "PROVEA y otras organizaciones de derechos humanos denunciaron detención arbitraria y falta de garantías de debido proceso.",
+      "pardonEffect": "Extinción de la acción penal o de la condena y cese inmediato de cualquier medida restrictiva conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "PROVEA",
+        "Efecto Cocuyo",
+        "NTN24"
+      ]
+    },
+    {
+      "gazetteNumber": 548,
+      "officialName": "PEDRO ALEJANDRO URRUCHURTU NOSELLI",
+      "displayName": "Pedro Urruchurtu",
+      "docId": "V-18.967.853",
+      "page": 4,
+      "category": "politica",
+      "role": "Politólogo y coordinador de asuntos internacionales de Vente Venezuela",
+      "timelineNote": "Orden de aprehensión en diciembre de 2023; asilado en la Embajada de Argentina en Caracas",
+      "officialCharges": [
+        "Traición a la patria",
+        "Conspiración",
+        "Asociación para delinquir",
+        "Legitimación de capitales"
+      ],
+      "prosecutionSummary": "En diciembre de 2023, la Fiscalía anunció orden de aprehensión en su contra alegando presunto financiamiento externo vinculado a disputas políticas y al proceso de primarias opositoras.",
+      "defenseAndNgoContext": "Se refugió bajo asilo diplomático en la Embajada de Argentina en Caracas antes de salir del país. Su entorno y organizaciones políticas rechazaron los cargos como represalia por su actividad política.",
+      "pardonEffect": "Extinción de la acción penal y de las órdenes de coerción personal dictadas en Venezuela conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Primera Edición COL",
+        "Prensa nacional"
+      ]
+    },
+    {
+      "gazetteNumber": 627,
+      "officialName": "CLAUDIA NEBRASKA MACERO GONZALEZ",
+      "displayName": "Claudia Macero",
+      "docId": "V-20.588.129",
+      "page": 5,
+      "category": "politica",
+      "role": "Periodista y coordinadora nacional de comunicaciones de Vente Venezuela",
+      "timelineNote": "Orden de captura emitida en marzo de 2024; asilada en la Embajada de Argentina",
+      "officialCharges": [
+        "Traición a la patria",
+        "Conspiración",
+        "Legitimación de capitales",
+        "Asociación para delinquir"
+      ],
+      "prosecutionSummary": "El Ministerio Público anunció una orden de captura en su contra en marzo de 2024 dentro del expediente dirigido contra dirigentes y asesores de Vente Venezuela.",
+      "defenseAndNgoContext": "Permaneció bajo resguardo diplomático en la Embajada de Argentina en Caracas. Gremios de prensa y organizaciones de derechos humanos denunciaron criminalización de la actividad política y comunicacional.",
+      "pardonEffect": "Extinción de la acción penal y cese de medidas coercitivas bajo el Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Runrun.es",
+        "Voces del Sur"
+      ]
+    },
+    {
+      "gazetteNumber": 6,
+      "officialName": "JESUS OMAR GONZALEZ MORENO",
+      "displayName": "Omar González Moreno",
+      "docId": "V-3.660.086",
+      "page": 1,
+      "category": "politica",
+      "role": "Dirigente nacional de Vente Venezuela, jefe de campaña en Anzoátegui y exdiputado",
+      "timelineNote": "Orden de aprehensión emitida en marzo de 2024; asilado en la Embajada de Argentina",
+      "officialCharges": [
+        "Conspiración",
+        "Traición a la patria",
+        "Asociación para delinquir",
+        "Legitimación de capitales"
+      ],
+      "prosecutionSummary": "El Ministerio Público emitió una orden de aprehensión en marzo de 2024 vinculándolo con presuntas tramas conspirativas atribuidas a la dirección de Vente Venezuela.",
+      "defenseAndNgoContext": "Se resguardó bajo asilo diplomático en la Embajada de Argentina en Caracas. Su defensa y partidos opositores señalaron motivación política en la causa.",
+      "pardonEffect": "Extinción de la acción penal y cese de las medidas de coerción personal en su contra bajo el Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Runrun.es",
+        "Voces del Sur"
+      ]
+    },
+    {
+      "gazetteNumber": 26,
+      "officialName": "HUMBERTO JOSE VILLALOBOS BELFORT",
+      "displayName": "Humberto Villalobos",
+      "docId": "V-4.772.295",
+      "page": 1,
+      "category": "politica",
+      "role": "Coordinador nacional electoral de Vente Venezuela y exdirector de ESDATA",
+      "timelineNote": "Orden de captura emitida en marzo de 2024; asilado en la Embajada de Argentina",
+      "officialCharges": [
+        "Conspiración",
+        "Traición a la patria",
+        "Asociación para delinquir",
+        "Legitimación de capitales"
+      ],
+      "prosecutionSummary": "La Fiscalía anunció una orden de captura en su contra en marzo de 2024 dentro de la causa judicial dirigida contra integrantes del comando electoral de Vente Venezuela.",
+      "defenseAndNgoContext": "Permaneció asilado en la Embajada de Argentina en Caracas. La oposición señaló la medida como represalia vinculada a su labor técnica de contraloría electoral.",
+      "pardonEffect": "Extinción de la acción penal y cese de medidas coercitivas bajo el Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Runrun.es",
+        "Primera Edición COL"
+      ]
+    },
+    {
+      "gazetteNumber": 75,
+      "officialName": "EMILL BRANDT ULLOA",
+      "displayName": "Emill Brandt Ulloa",
+      "docId": "V-7.133.553",
+      "page": 2,
+      "category": "politica",
+      "role": "Coordinador regional de Vente Venezuela en el estado Barinas",
+      "timelineNote": "Detenido por el SEBIN en marzo de 2024 y recluido en El Helicoide",
+      "officialCharges": [
+        "Conspiración",
+        "Asociación para delinquir",
+        "Violencia de género (física)",
+        "Ultraje al funcionario"
+      ],
+      "prosecutionSummary": "Tras su detención en marzo de 2024, el Ministerio Público le imputó conspiración y asociación para delinquir junto con señalamientos de supuesta agresión a funcionarias. La Fiscalía citó una presunta declaración suya para fundamentar causas contra otros dirigentes.",
+      "defenseAndNgoContext": "Permaneció recluido en El Helicoide. Organizaciones de derechos humanos cuestionaron la validez procesal de presuntas confesiones obtenidas bajo custodia sin garantías independientes.",
+      "pardonEffect": "Extinción de la acción penal o de la condena y cese inmediato de medidas de coerción personal conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Infobae",
+        "Voces del Sur"
+      ]
+    },
+    {
+      "gazetteNumber": 65,
+      "officialName": "MILCIADES ÁVILA CUBELES",
+      "displayName": "Milciades Ávila",
+      "docId": "V-6.519.988",
+      "page": 2,
+      "category": "politica",
+      "role": "Jefe de seguridad de María Corina Machado",
+      "timelineNote": "Detenido en julio y septiembre de 2024",
+      "officialCharges": [
+        "Desestabilización u obstrucción (señalamientos oficiales)"
+      ],
+      "prosecutionSummary": "Fue arrestado en dos ocasiones durante 2024 (primero temporalmente en julio y luego en septiembre) en el contexto de operativos de seguridad y señalamientos de supuesta desestabilización u obstrucción.",
+      "defenseAndNgoContext": "La oposición y su defensa jurídica denunciaron detenciones arbitrarias y rechazaron de forma sistemática la validez de los señalamientos en su contra.",
+      "pardonEffect": "Extinción de la acción penal y cese de medidas restrictivas derivadas de la causa conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Univisión",
+        "OEA",
+        "Prensa nacional"
+      ]
+    },
+    {
+      "gazetteNumber": 38,
+      "officialName": "DINORAH JAXILDA FIGUERA TOVAR",
+      "displayName": "Dinorah Figuera",
+      "docId": "V-5.567.817",
+      "page": 2,
+      "category": "politica",
+      "role": "Médica, diputada y expresidenta de la Asamblea Nacional de 2015 en el exilio",
+      "timelineNote": "Órdenes de aprehensión por actuación parlamentaria desde el exterior",
+      "officialCharges": [
+        "Usurpación de funciones",
+        "Traición a la patria",
+        "Legitimación de capitales",
+        "Asociación para delinquir"
+      ],
+      "prosecutionSummary": "El Ministerio Público impulsó investigaciones y órdenes de aprehensión contra la directiva de la Asamblea Nacional de 2015 por el ejercicio de funciones en el exterior y la administración de activos estatales fuera del país.",
+      "defenseAndNgoContext": "La dirigencia opositora ha sostenido la legitimidad institucional del parlamento electo en 2015 y ha calificado los procesos penales como persecución judicial.",
+      "pardonEffect": "Extinción de la acción penal en Venezuela respecto a las causas cubiertas por el Artículo 1° del Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Gaceta Oficial N.° 7.110"
+      ]
+    },
+    {
+      "gazetteNumber": 498,
+      "officialName": "FREDDY ALEJANDRO GUEVARA CORTEZ",
+      "displayName": "Freddy Guevara",
+      "docId": "V-18.357.476",
+      "page": 4,
+      "category": "politica",
+      "role": "Dirigente de Voluntad Popular y exprimer vicepresidente de la Asamblea Nacional de 2015",
+      "timelineNote": "Detenido previamente por el SEBIN e incluido en el indulto de diciembre de 2026",
+      "officialCharges": [
+        "Terrorismo",
+        "Atentado contra el orden constitucional",
+        "Concierto para delinquir",
+        "Traición a la patria"
+      ],
+      "prosecutionSummary": "Tras su detención por el SEBIN, el Ministerio Público le imputó cargos vinculados a presuntos hechos de violencia urbana y atentados contra el orden constitucional.",
+      "defenseAndNgoContext": "Organizaciones de derechos humanos y aliados políticos denunciaron vulneración de la inmunidad parlamentaria y persecución por motivos políticos.",
+      "pardonEffect": "Extinción de la acción penal o de la condena y cese de medidas coercitivas conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Crónica Uno",
+        "Diario Las Américas"
+      ]
+    },
+    {
+      "gazetteNumber": 451,
+      "officialName": "YON ALEXANDER GOICOECHEA LARA",
+      "displayName": "Yon Goicoechea",
+      "docId": "V-17.704.615",
+      "page": 4,
+      "category": "politica",
+      "role": "Abogado y dirigente político",
+      "timelineNote": "Procesos en 2016–2017 y órdenes de captura en 2020",
+      "officialCharges": [
+        "Detentación de sustancias explosivas",
+        "Asociación para delinquir",
+        "Conspiración (Operación Gedeón)"
+      ],
+      "prosecutionSummary": "En su detención de 2016–2017 la Fiscalía le imputó detentación de sustancias explosivas y asociación para delinquir. En 2020 emitió nuevas órdenes de captura vinculándolo con la fallida Operación Gedeón.",
+      "defenseAndNgoContext": "PROVEA y otras ONG denunciaron detención arbitraria y ausencia de pruebas independientes durante su encarcelamiento y procesos posteriores.",
+      "pardonEffect": "Extinción de la acción penal en las causas alcanzadas por el Artículo 1° del Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "PROVEA",
+        "Infobae"
+      ]
+    },
+    {
+      "gazetteNumber": 241,
+      "officialName": "GILBER ALEXANDER CARO ALFONZO",
+      "displayName": "Gilber Caro",
+      "docId": "V-12.833.113",
+      "page": 3,
+      "category": "politica",
+      "role": "Exdiputado y activista de Voluntad Popular",
+      "timelineNote": "Múltiples detenciones y procesos ante tribunales militares y antiterrorismo",
+      "officialCharges": [
+        "Traición a la patria",
+        "Sustracción de efectos de la Fuerza Armada",
+        "Conspiración",
+        "Instigación"
+      ],
+      "prosecutionSummary": "En distintas detenciones a lo largo de varios años, el Ministerio Público y tribunales militares y con competencia en terrorismo le atribuyeron delitos de rebelión, sustracción de efectos militares e instigación a disturbios.",
+      "defenseAndNgoContext": "Organizaciones de derechos humanos documentaron reiteradas detenciones arbitrarias y cuestionaron el sometimiento de un parlamentario civil a la jurisdicción militar.",
+      "pardonEffect": "Extinción de la acción penal o de la condena y cese inmediato de medidas de coerción personal bajo el Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Primera Edición COL",
+        "Registros públicos"
+      ]
+    },
+    {
+      "gazetteNumber": 470,
+      "officialName": "JESÚS ALEXANDER ARMAS MONASTERIOS",
+      "displayName": "Jesús Armas",
+      "docId": "V-18.021.098",
+      "page": 4,
+      "category": "politica",
+      "role": "Exconcejal de Caracas y activista social",
+      "timelineNote": "Detenido en diciembre de 2024; excarcelado a inicios de 2026",
+      "officialCharges": [
+        "Terrorismo (señalamientos genéricos)",
+        "Conspiración contra el orden institucional"
+      ],
+      "prosecutionSummary": "Fue detenido en diciembre de 2024 en el contexto poselectoral bajo señalamientos genéricos de terrorismo y conspiración contra el orden institucional.",
+      "defenseAndNgoContext": "Organismos internacionales y familiares denunciaron aislamiento prolongado en El Helicoide y ausencia de acceso transparente al expediente judicial en los primeros meses de reclusión.",
+      "pardonEffect": "Extinción definitiva de la acción penal o de cualquier medida remanente tras su excarcelación, conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Efecto Cocuyo",
+        "Infobae",
+        "Voz de América"
+      ]
+    },
+    {
+      "gazetteNumber": 383,
+      "officialName": "LESTER JAVIER TOLEDO SOTO",
+      "displayName": "Lester Toledo",
+      "docId": "V-16.211.333",
+      "page": 3,
+      "category": "politica",
+      "role": "Dirigente de Voluntad Popular (estado Zulia)",
+      "timelineNote": "Procesos y órdenes de captura emitidas mientras permanecía en el exterior",
+      "officialCharges": [
+        "Conspiración",
+        "Asociación para delinquir",
+        "Terrorismo",
+        "Traición a la patria"
+      ],
+      "prosecutionSummary": "El Ministerio Público mantuvo investigaciones y órdenes de aprehensión en su contra por presuntos delitos contra la seguridad del Estado y planes desestabilizadores.",
+      "defenseAndNgoContext": "El dirigente y organizaciones opositoras calificaron las acusaciones como persecución política en el exilio.",
+      "pardonEffect": "Extinción de la acción penal en Venezuela respecto a los expedientes abarcados por el Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Primera Edición COL",
+        "El País"
+      ]
+    },
+    {
+      "gazetteNumber": 69,
+      "officialName": "JUAN JOSE RENDON DELGADO",
+      "displayName": "Juan José Rendón",
+      "docId": "V-6.911.747",
+      "page": 2,
+      "category": "politica",
+      "role": "Estratega político en el exterior",
+      "timelineNote": "Órdenes de aprehensión vinculadas al caso Operación Gedeón (2020)",
+      "officialCharges": [
+        "Traición a la patria",
+        "Conspiración",
+        "Terrorismo",
+        "Asociación para delinquir",
+        "Tráfico ilícito de armas de guerra"
+      ],
+      "prosecutionSummary": "La Fiscalía emitió órdenes de captura en su contra señalándolo de presunta vinculación con la fallida incursión marítima conocida como Operación Gedeón en mayo de 2020.",
+      "defenseAndNgoContext": "El proceso judicial se desarrolló con el señalado fuera del país en el marco de disputas políticas de alta repercusión internacional.",
+      "pardonEffect": "Extinción de la acción penal en territorio venezolano conforme al Artículo 1° del Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Los Angeles Times",
+        "Tiempo Argentino"
+      ]
+    },
+    {
+      "gazetteNumber": 256,
+      "officialName": "IGBERT JOSE MARIN CHAPARRO",
+      "displayName": "T/C Igbert Marín Chaparro",
+      "docId": "V-13.181.948",
+      "page": 3,
+      "category": "militar",
+      "role": "Teniente Coronel del Ejército",
+      "timelineNote": "Detenido desde 2018; excarcelación verificada por Foro Penal en diciembre de 2026",
+      "officialCharges": [
+        "Instigación a la rebelión",
+        "Traición a la patria",
+        "Conspiración",
+        "Asociación para delinquir",
+        "Terrorismo"
+      ],
+      "prosecutionSummary": "Detenido en 2018 y condenado inicialmente por instigación a la rebelión. Tras cumplir su pena original, se le abrió una segunda causa («Caso La Viñeta») imputándole traición a la patria, conspiración, asociación para delinquir y terrorismo.",
+      "defenseAndNgoContext": "Familiares y organizaciones de derechos humanos denunciaron que su arresto inicial respondió a reclamos internos por condiciones de las tropas, además de prolongadas condiciones de aislamiento. Foro Penal verificó su excarcelación en diciembre de 2026.",
+      "pardonEffect": "Extinción de la acción penal y de las condenas dictadas, y cese inmediato de medidas de coerción personal bajo el Decreto N.° 5.476.",
+      "sources": [
+        "Tribunales militares",
+        "CNN",
+        "El Pitazo",
+        "Foro Penal"
+      ]
+    },
+    {
+      "gazetteNumber": 97,
+      "officialName": "JUAN CARLOS CAGUARIPANO SCOTT",
+      "displayName": "Cap. Juan Carlos Caguaripano Scott",
+      "docId": "V-8.289.733",
+      "page": 2,
+      "category": "militar",
+      "role": "Capitán (r) de la Guardia Nacional Bolivariana",
+      "timelineNote": "Detenido desde agosto de 2017; condena de 30 años de prisión",
+      "officialCharges": [
+        "Rebelión militar",
+        "Traición a la patria",
+        "Delitos contra la seguridad de la Nación"
+      ],
+      "prosecutionSummary": "Procesado y condenado a 30 años de prisión —la pena máxima en Venezuela— por liderar el asalto al Fuerte Paramacay («Operación David») en agosto de 2017.",
+      "defenseAndNgoContext": "Organizaciones de derechos humanos denunciaron irregularidades procesales y tratos crueles durante su reclusión prolongada desde 2017.",
+      "pardonEffect": "Extinción de la condena y cese inmediato de medidas de coerción personal conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Tribunales venezolanos",
+        "CNN",
+        "Hoy Día",
+        "Foro Penal"
+      ]
+    },
+    {
+      "gazetteNumber": 529,
+      "officialName": "JOSNARS ADOLFO BADUEL OYOQUE",
+      "displayName": "Josnars Baduel",
+      "docId": "V-18.711.730",
+      "page": 4,
+      "category": "militar",
+      "role": "Ciudadano detenido por el caso Operación Gedeón (hijo del fallecido general Raúl Isaías Baduel)",
+      "timelineNote": "Detenido en mayo de 2020; excarcelación verificada por Foro Penal en diciembre de 2026",
+      "officialCharges": [
+        "Traición a la patria",
+        "Terrorismo",
+        "Conspiración",
+        "Tráfico ilícito de armas de guerra",
+        "Asociación para delinquir"
+      ],
+      "prosecutionSummary": "Fue procesado y condenado a 30 años de prisión por su participación en la fallida incursión marítima conocida como Operación Gedeón en mayo de 2020.",
+      "defenseAndNgoContext": "Familiares y organizaciones de derechos humanos denunciaron condiciones severas de reclusión y violaciones al debido proceso. Foro Penal verificó su liberación en diciembre de 2026.",
+      "pardonEffect": "Extinción de la condena y cese inmediato de medidas de coerción personal bajo el Decreto N.° 5.476.",
+      "sources": [
+        "Tribunales venezolanos",
+        "Democracy Now",
+        "Foro Penal",
+        "Correo del Caroní"
+      ]
+    },
+    {
+      "gazetteNumber": 323,
+      "officialName": "ANTONIO JOSÉ SEQUEA TORRES",
+      "displayName": "Cap. Antonio Sequea Torres",
+      "docId": "V-14.961.993",
+      "page": 3,
+      "category": "militar",
+      "role": "Capitán de la Guardia Nacional Bolivariana",
+      "timelineNote": "Capturado en mayo de 2020; excarcelación verificada por Foro Penal en diciembre de 2026",
+      "officialCharges": [
+        "Traición a la patria",
+        "Rebelión",
+        "Terrorismo",
+        "Conspiración",
+        "Tráfico de armas de guerra",
+        "Asociación para delinquir"
+      ],
+      "prosecutionSummary": "Vinculado por las autoridades a los sucesos del 30 de abril de 2019 y capturado en mayo de 2020 como uno de los jefes operativos de la Operación Gedeón ante tribunales militares y antiterrorismo.",
+      "defenseAndNgoContext": "Organizaciones de derechos humanos y familiares señalaron restricciones en el acceso a defensa privada durante su proceso. Foro Penal confirmó su excarcelación en diciembre de 2026.",
+      "pardonEffect": "Extinción de la acción penal o de la condena y cese inmediato de medidas de coerción personal conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Tribunales venezolanos",
+        "ABC",
+        "La Nación",
+        "Foro Penal"
+      ]
+    },
+    {
+      "gazetteNumber": 112,
+      "officialName": "OSWALDO VALENTIN GARCIA PALOMO",
+      "displayName": "Cnel. Oswaldo García Palomo",
+      "docId": "V-8.956.956",
+      "page": 2,
+      "category": "militar",
+      "role": "Coronel (r) de la Guardia Nacional Bolivariana",
+      "timelineNote": "Condenado por el Tribunal Segundo contra el Terrorismo; incluido en el indulto de 2026",
+      "officialCharges": [
+        "Traición a la patria",
+        "Conspiración",
+        "Terrorismo",
+        "Posesión ilícita de armas de guerra",
+        "Asociación para delinquir"
+      ],
+      "prosecutionSummary": "Procesado y condenado por el Tribunal Segundo con competencia en terrorismo del Área Metropolitana de Caracas tras ser señalado de liderar el caso denominado «Operación Constitución».",
+      "defenseAndNgoContext": "Justicia, Encuentro y Perdón y otras organizaciones de derechos humanos denunciaron violaciones procesales y deterioro de su estado de salud bajo custodia.",
+      "pardonEffect": "Extinción de la condena y cese inmediato de medidas de coerción personal bajo el Decreto N.° 5.476.",
+      "sources": [
+        "Tribunal Segundo contra el Terrorismo",
+        "Perfil",
+        "Justicia, Encuentro y Perdón",
+        "Monitoreamos"
+      ]
+    },
+    {
+      "gazetteNumber": 58,
+      "officialName": "MIGUEL EDUARDO RODRÍGUEZ TORRES",
+      "displayName": "M/G Miguel Rodríguez Torres",
+      "docId": "V-6.368.196",
+      "page": 2,
+      "category": "militar",
+      "role": "Mayor General (r) y exministro de Relaciones Interiores, Justicia y Paz",
+      "timelineNote": "Detenido en 2018; excarcelado y trasladado a España en enero de 2023",
+      "officialCharges": [
+        "Instigación a la rebelión (único cargo remanente)",
+        "Traición a la patria (sobreseído en 2021)",
+        "Espionaje (sobreseído en 2021)",
+        "Motín (sobreseído en 2021)"
+      ],
+      "prosecutionSummary": "Tras distanciarse del oficialismo, fue arrestado en 2018 por el SEBIN e imputado por seis cargos militares y de seguridad. En julio de 2021 un tribunal militar sobreseyó cinco cargos y mantuvo subsistente el juicio por instigación a la rebelión.",
+      "defenseAndNgoContext": "Su defensa denunció una causa de motivación política contra un exfuncionario convertido en disidente. Salió a España tras su excarcelación en enero de 2023.",
+      "pardonEffect": "Extinción de la acción penal remanente en Venezuela conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Efecto Cocuyo",
+        "El País",
+        "Infobae"
+      ]
+    },
+    {
+      "gazetteNumber": 352,
+      "officialName": "JOSE JAVIER TARAZONA SANCHEZ",
+      "displayName": "Javier Tarazona",
+      "docId": "V-15.501.850",
+      "page": 3,
+      "category": "sociedad",
+      "role": "Director de la ONG de derechos humanos FundaRedes",
+      "timelineNote": "Detenido desde julio de 2021",
+      "officialCharges": [
+        "Traición a la patria",
+        "Terrorismo",
+        "Instigación al odio"
+      ],
+      "prosecutionSummary": "Detenido en julio de 2021 y procesado por el Ministerio Público y tribunales penales bajo imputaciones de traición a la patria, terrorismo e instigación al odio.",
+      "defenseAndNgoContext": "Organizaciones nacionales e internacionales de derechos humanos cuestionaron su detención por considerarla una criminalización de la labor de documentación sobre conflictos y derechos humanos en la frontera venezolana.",
+      "pardonEffect": "Extinción de la acción penal o de la condena y cese inmediato de medidas de coerción personal conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "FundaRedes",
+        "Primera Edición COL"
+      ]
+    },
+    {
+      "gazetteNumber": 117,
+      "officialName": "MARIA SEBASTIANA BARRAEZ PEREZ",
+      "displayName": "Sebastiana Barráez",
+      "docId": "V-9.144.366",
+      "page": 2,
+      "category": "sociedad",
+      "role": "Periodista de investigación especializada en fuentes militares y orden público",
+      "timelineNote": "Órdenes de captura anunciadas por la Fiscalía en 2024",
+      "officialCharges": [
+        "Conspiración",
+        "Magnicidio (presunto plan señalado por Fiscalía)",
+        "Asociación para delinquir"
+      ],
+      "prosecutionSummary": "El Ministerio Público emitió órdenes de aprehensión en su contra vinculándola judicialmente con presuntos planes conspirativos anunciados en 2024.",
+      "defenseAndNgoContext": "La periodista y gremios de prensa rechazaron las imputaciones al considerarlas persecución contra el periodismo de investigación y la libertad de expresión.",
+      "pardonEffect": "Extinción de la acción penal y de las órdenes de captura emitidas en su contra conforme al Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Gremios de prensa",
+        "Primera Edición COL"
+      ]
+    },
+    {
+      "gazetteNumber": 45,
+      "officialName": "JUAN CARLOS DELPINO BOSCAN",
+      "displayName": "Juan Carlos Delpino",
+      "docId": "V-5.962.704",
+      "page": 2,
+      "category": "sociedad",
+      "role": "Exrector principal del Consejo Nacional Electoral (CNE)",
+      "timelineNote": "Destitución y solicitud de investigación penal en octubre de 2024",
+      "officialCharges": [
+        "Traición a la patria",
+        "Asociación para delinquir",
+        "Corrupción",
+        "Complicidad en homicidios (solicitud de investigación)"
+      ],
+      "prosecutionSummary": "Tras apartarse de la directiva y cuestionar los resultados oficiales de las elecciones presidenciales del 28 de julio de 2024, la Asamblea Nacional aprobó destituirlo en octubre de 2024 y solicitó al Ministerio Público abrir una investigación penal en su contra.",
+      "defenseAndNgoContext": "Delpino sostuvo que su salida y declaraciones respondieron a denuncias sobre falta de transparencia y veracidad en el proceso electoral.",
+      "pardonEffect": "Extinción de las acciones penales abiertas en Venezuela bajo el Artículo 1° del Decreto N.° 5.476.",
+      "sources": [
+        "Asamblea Nacional",
+        "América Económica",
+        "Página 12",
+        "Primera Edición COL"
+      ]
+    },
+    {
+      "gazetteNumber": 136,
+      "officialName": "VICTOR MANUEL VENEGAS ESCORCHA",
+      "displayName": "Víctor Venegas",
+      "docId": "V-9.984.685",
+      "page": 2,
+      "category": "sociedad",
+      "role": "Dirigente sindical docente (Fenatev, estado Barinas)",
+      "timelineNote": "Detenido en enero de 2024",
+      "officialCharges": [
+        "Terrorismo",
+        "Presunta vinculación con planes de desestabilización"
+      ],
+      "prosecutionSummary": "Detenido por fuerzas de seguridad en enero de 2024, la Fiscalía lo acusó de presunta vinculación con planes de desestabilización y terrorismo.",
+      "defenseAndNgoContext": "Sindicatos educativos y organizaciones de derechos humanos calificaron su arresto como criminalización de la protesta laboral, salarial y sindical.",
+      "pardonEffect": "Extinción de la acción penal o de la condena y cese inmediato de medidas de coerción personal bajo el Decreto N.° 5.476.",
+      "sources": [
+        "Ministerio Público",
+        "Gremios docentes",
+        "Primera Edición COL"
+      ]
+    }
+  ]
+}

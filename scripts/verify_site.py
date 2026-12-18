@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Automated verification suite for the Gaceta Oficial N. 7.110 static site."""
+
+from __future__ import annotations
+
+import functools
+import http.server
+import json
+import re
+import socketserver
+import threading
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_DIR / "data"
+
+DISALLOWED_PARTISAN_PATTERNS = [
+    r"\bmaldito\b",
+    r"\bmaldita\b",
+    r"\bdictador\s+asesino\b",
+    r"\bregimen\s+criminal\b",
+    r"\brégimen\s+criminal\b",
+    r"\btirano\b",
+]
+
+UNSAFE_JS_PATTERNS = [
+    r"\.innerHTML\b",
+    r"\.outerHTML\b",
+    r"\bdocument\.write\s*\(",
+    r"\beval\s*\(",
+    r"\bnew\s+Function\b",
+    r"\binsertAdjacentHTML\b",
+]
+
+
+def verify_beneficiaries() -> dict[int, dict[str, object]]:
+    path = DATA_DIR / "beneficiaries.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    entries = payload["entries"]
+
+    assert len(entries) == 1007, f"Expected 1007 entries, got {len(entries)}"
+    ids = [entry["n"] for entry in entries]
+    assert ids == list(range(1, 1008)), "IDs are not strictly sequential 1..1007"
+
+    counts = Counter()
+    by_num: dict[int, dict[str, object]] = {}
+    for entry in entries:
+        assert entry["name"].strip(), f"Empty name at {entry}"
+        assert entry["docId"].strip(), f"Empty docId at {entry}"
+        assert "[0x" not in entry["name"], f"Undecoded char in name at {entry}"
+        assert "[0x" not in entry["docId"], f"Undecoded char in docId at {entry}"
+        assert 1 <= int(entry["page"]) <= 7, f"Unexpected page at {entry}"
+        counts[entry["docType"]] += 1
+        by_num[int(entry["n"])] = entry
+
+    assert counts["V"] == 925, f"Expected V=925, got {counts['V']}"
+    assert counts["PASAPORTE"] == 73, f"Expected PASAPORTE=73, got {counts['PASAPORTE']}"
+    assert counts["CC"] == 6, f"Expected CC=6, got {counts['CC']}"
+    assert counts["E"] == 3, f"Expected E=3, got {counts['E']}"
+
+    print(f"[PASS] beneficiaries.json: 1007 entries, counts={dict(counts)}")
+    return by_num
+
+
+def verify_documented_cases(by_num: dict[int, dict[str, object]]) -> None:
+    path = DATA_DIR / "documented_cases.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    cases = payload["cases"]
+    assert len(cases) == 27, f"Expected 27 cases, got {len(cases)}"
+
+    seen_nums = set()
+    cat_counts = Counter()
+    for case in cases:
+        num = int(case["gazetteNumber"])
+        assert num not in seen_nums, f"Duplicate dossier for #{num}"
+        seen_nums.add(num)
+        assert num in by_num, f"Dossier #{num} missing in beneficiaries.json"
+        official = by_num[num]
+        assert case["officialName"] == official["name"], (
+            f"Name mismatch for #{num}: {case['officialName']!r} != {official['name']!r}"
+        )
+        assert case["docId"] == official["docId"], (
+            f"docId mismatch for #{num}: {case['docId']!r} != {official['docId']!r}"
+        )
+        assert int(case["page"]) == int(official["page"]), (
+            f"Page mismatch for #{num}: {case['page']} != {official['page']}"
+        )
+        assert case["officialCharges"], f"Empty officialCharges for #{num}"
+        assert case["prosecutionSummary"].strip(), f"Empty prosecutionSummary for #{num}"
+        assert case["defenseAndNgoContext"].strip(), f"Empty defenseAndNgoContext for #{num}"
+        assert case["pardonEffect"].strip(), f"Empty pardonEffect for #{num}"
+        assert case["sources"], f"Empty sources for #{num}"
+        cat_counts[case["category"]] += 1
+
+    print(f"[PASS] documented_cases.json: 27 dossiers verbatim-matched, categories={dict(cat_counts)}")
+
+
+def verify_decree() -> None:
+    path = DATA_DIR / "decree.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    assert len(payload["considerandos"]) == 7, (
+        f"Expected 7 considerandos, got {len(payload['considerandos'])}"
+    )
+    assert len(payload["articles"]) == 5, (
+        f"Expected 5 articles, got {len(payload['articles'])}"
+    )
+    assert payload["signature"]["name"].strip()
+    print("[PASS] decree.json: 7 considerandos, 5 articles, signature present")
+
+
+def verify_neutrality_and_security() -> None:
+    targets = [
+        PROJECT_DIR / "index.html",
+        PROJECT_DIR / "styles.css",
+        PROJECT_DIR / "app.js",
+        DATA_DIR / "beneficiaries.json",
+        DATA_DIR / "documented_cases.json",
+        DATA_DIR / "decree.json",
+    ]
+    for path in targets:
+        text = path.read_text(encoding="utf-8")
+        for pat in DISALLOWED_PARTISAN_PATTERNS:
+            match = re.search(pat, text, re.IGNORECASE)
+            assert not match, f"Disallowed partisan phrasing {match.group(0)!r} in {path.name}"
+
+    app_js = (PROJECT_DIR / "app.js").read_text(encoding="utf-8")
+    for pat in UNSAFE_JS_PATTERNS:
+        match = re.search(pat, app_js)
+        assert not match, f"Unsafe DOM/JS pattern {match.group(0)!r} found in app.js"
+
+    print("[PASS] neutrality & XSS scan: zero disallowed phrases, zero unsafe DOM sinks")
+
+
+def verify_http_serving() -> None:
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    handler = functools.partial(QuietHandler, directory=str(PROJECT_DIR))
+    with socketserver.TCPServer(("127.0.0.1", 0), handler) as httpd:
+        port = httpd.server_address[1]
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        try:
+            assets = [
+                ("index.html", "text/html"),
+                ("styles.css", "text/css"),
+                ("app.js", "javascript"),
+                ("data/beneficiaries.json", "json"),
+                ("data/documented_cases.json", "json"),
+                ("data/decree.json", "json"),
+            ]
+            for rel, expected_kind in assets:
+                url = f"http://127.0.0.1:{port}/{rel}"
+                with urllib.request.urlopen(url, timeout=10) as resp:
+                    assert resp.status == 200, f"{rel} returned HTTP {resp.status}"
+                    body = resp.read().decode("utf-8")
+                    assert body.strip(), f"{rel} returned empty body"
+                    if expected_kind == "json":
+                        json.loads(body)
+            print(f"[PASS] local HTTP check: all {len(assets)} assets returned 200 OK & valid UTF-8/JSON")
+        finally:
+            httpd.shutdown()
+
+
+def main() -> None:
+    by_num = verify_beneficiaries()
+    verify_documented_cases(by_num)
+    verify_decree()
+    verify_neutrality_and_security()
+    verify_http_serving()
+    print("[ALL PASS] Site verification complete.")
+
+
+if __name__ == "__main__":
+    main()
